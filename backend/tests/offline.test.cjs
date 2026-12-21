@@ -24,7 +24,7 @@ test("a fresh tab can resume practice and use the whole pack with the network bl
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   t.after(() => server.close());
   const url = "http://127.0.0.1:" + server.address().port + "/app/";
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath:process.env.CHROME_PATH});
   t.after(() => browser.close());
   const context = await browser.newContext({viewport:{width:375,height:812}, isMobile:true, hasTouch:true});
   context.setDefaultTimeout(5000);
@@ -34,6 +34,18 @@ test("a fresh tab can resume practice and use the whole pack with the network bl
   await first.locator("#choices button").nth(2).click();
   await first.click("#write");
   await first.fill("#notes", "Keep C");
+  const streak = await first.evaluate(() => {
+    const realToday = today;
+    const labels = [];
+    for (const [date, earned] of [["2026-12-31",true],["2026-12-31",true],["2027-01-01",true],["2027-01-02",false],["2027-01-03",false]]) {
+      today = () => date;
+      updateStreak(earned);
+      labels.push(document.querySelector("#streakLabel").textContent.split(" ")[0]);
+    }
+    today = realToday;
+    return labels;
+  });
+  assert.deepEqual(streak,["1-day","1-day","2-day","2-day","Start"]);
   await first.close();
   await context.setOffline(true);
 

@@ -27,6 +27,14 @@
         <article id="story" hidden>
           <img id="landscape" src="/app/commute.webp" width="1260" height="420" alt="">
           <div class="eyebrow"><span id="storyDate"></span><span id="offlineStatus" role="status"></span></div>
+          <details id="streakPanel">
+            <summary id="streakLabel"></summary>
+            <p>Pass all Python or debugging tests, or finish a warm-up. Each practice day counts once on this device.</p>
+            <span id="syncState" role="status"></span>
+            <a id="syncLogin" href="/unlock" hidden>Unlock sync</a>
+            <a id="syncCopies" href="/copies" hidden>View conflicting drafts</a>
+            <small id="streakNote"></small>
+          </details>
           <h1 id="title" tabindex="-1"></h1>
           <strong id="variant" hidden></strong>
           <section id="interview" hidden>
@@ -172,6 +180,7 @@
           <button class="plain" id="refreshButton" type="button">Refresh</button>
         </div>
         <small id="queueSync" role="status"></small>
+          <button id="unlinkLC" class="plain" hidden>Disconnect LeetCode</button>
         <section id="queuePanel" class="hidden group" aria-live="polite">
           <p id="queueDate"></p>
           <h2 id="queueSummary"></h2>
@@ -198,6 +207,7 @@
       <a href="#reminders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2v1"/></svg>Reminders</a>
     </nav>
     <script src="/app/interview.js" defer></script>
+    <script src="/app/sync.js" defer></script>
     <script src="/app/app.js" defer></script>
   </body>
 </html>

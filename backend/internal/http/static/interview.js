@@ -165,6 +165,7 @@ function execute(trace) {
       const first = results.findIndex(r => !r.pass);
       const actual = results[selected].actual;
       draft[codeKey()+"Passed"] = first === -1;
+      if (first === -1 && results.length) updateStreak(true);
       saveSession();
       $("advance").hidden = first !== -1;
       $("verdict").textContent = passes + " of " + results.length + " local tests passed. " +

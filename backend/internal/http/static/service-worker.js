@@ -1,4 +1,4 @@
-const CACHE_NAME = "queue-up-pwa-v10";
+const CACHE_NAME = "queue-up-pwa-v14";
 const APP_SHELL = [
   "/app/",
   "/app/stories.json",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "/app/micropython-LICENSE.txt",
   "/app/styles.css",
   "/app/app.js",
+  "/app/sync.js",
   "/app/manifest.webmanifest",
   "/app/icon.svg",
   "/app/commute.webp",
@@ -26,12 +27,21 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(keys.filter((key) => key.startsWith("queue-up-pwa-") && key !== CACHE_NAME).map((key) => caches.delete(key)))
     )
-    .then(() => self.clients.claim())
+    .then(async () => {
+      const oldTabs = await self.clients.matchAll({type:"window"});
+      await self.clients.claim();
+      await Promise.allSettled(oldTabs.filter(tab => new URL(tab.url).hash === "#queue")
+        .map(tab => tab.navigate(tab.url.split("#")[0] + "#queue")));
+    })
   );
 });
 
 // The browser can reclaim individual entries under storage pressure.
 self.addEventListener("message", event => {
+  if (event.data?.type === "queue-version") {
+    event.ports[0]?.postMessage(CACHE_NAME);
+    return;
+  }
   if (event.data?.type !== "check-pack" || !event.ports[0]) return;
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);

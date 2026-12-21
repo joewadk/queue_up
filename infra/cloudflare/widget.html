@@ -1,0 +1,131 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Queue Up · Widget</title>
+<style>
+body{background:#092e28;color:#fff;font:17px/1.45 system-ui;margin:10vh auto;padding:0 24px;max-width:430px}
+small,strong{color:#b7f8ce}h1{line-height:1.1}button,textarea{display:block;width:100%;box-sizing:border-box;padding:14px;border:none;border-radius:16px;background:#b7f8ce;color:#092e28;font:bold 17px system-ui}textarea{font:14px monospace;height:100px} [hidden]{display:none}li{margin-bottom:12px}a{color:#b7f8ce}
+</style>
+<small>QUEUE UP　 /　 HOME SCREEN</small>
+<h1>Your daily interview</h1>
+<p id="info">Preparing the daily schedule…</p>
+<button disabled id="copy">Copy widget script</button>
+<textarea hidden readonly id="source" aria-label="Widget script"></textarea>
+<p><button id="pair">Get pairing code</button></p>
+<p id="pairCode"></p>
+<ol><li>Open <a href="https://apps.apple.com/app/id1405459188">Scriptable</a>, tap <strong>+</strong> and paste the script. Name it <strong>Queue Up</strong>.</li>
+<li>Tap ▶, enter the pairing code, then Done. Pairing replaces the previous widget credential.</li>
+<li>On your Home Screen, hold an empty spot and choose Edit → Add Widget → Scriptable. Add the medium widget.</li>
+<li>Hold the widget → Edit Widget → Script → Queue Up. Tap it to open today's question.</li></ol>
+<p>Open practice in Safari once online and wait for Ready offline. Open Queue Up online after practice to sync. The widget checks for updates when iOS refreshes it. Keep the script name exactly Queue Up. Repeat setup when the question pack changes.</p>
+<script>
+document.querySelector("#pair").onclick=async()=>{
+  const r=await fetch("/pair",{method:"POST"})
+  document.querySelector("#pairCode").textContent=r.ok?"Valid for ten minutes · "+(await r.json()).code:"Reload and unlock first."
+}
+async function dailyWidget(base,pack){
+  const now=new Date()
+  const day=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000
+  const [id,title,level,slug]=pack[day%pack.length]
+  const key="queue-up-widget-"+base
+  let history=Keychain.contains(key+"summary")?JSON.parse(Keychain.get(key+"summary")):{}
+  async function request(path,token,method){
+    const req=new Request(base.replace(/app\/$/,"")+path)
+    req.method=method
+    req.headers={Authorization:"Bearer "+token}
+    req.timeoutInterval=5
+    const result=await req.loadJSON()
+    if(req.response.statusCode!==200) throw Error("Unlock the widget setup page and generate a new pairing code.")
+    return result
+  }
+  if(config.runsInApp){
+    const prompt=new Alert()
+    prompt.title="Sync Queue Up"
+    prompt.message="Enter the one-time pairing code from widget setup, or skip to preview."
+    prompt.addTextField("Pairing code")
+    prompt.addAction("Pair")
+    prompt.addCancelAction("Skip")
+    if(await prompt.presentAlert()===0){
+      const {token}=await request("claim",prompt.textFieldValue(0).trim().toLowerCase(),"POST")
+      Keychain.set(key,token)
+    }
+  }
+  if(Keychain.contains(key)){
+    try{
+      history=await request("summary",Keychain.get(key),"GET")
+      Keychain.set(key+"summary",JSON.stringify(history))
+    }catch{}
+  }
+  const active=new Set([...(history.days||[]),...(history.leetcodeDays||[])])
+  const done=active.has(day)
+  let streak=0
+  while(active.has(day-(done?0:1)-streak)) streak++
+  const w=new ListWidget()
+  const small=config.widgetFamily==="small"
+  w.setPadding(15,16,15,16)
+  const tone=(light,dark)=>Color.dynamic(new Color(light),new Color(dark))
+  const ink=tone("#101820","#f7f4ed")
+  const muted=tone("#394842","#d0dbd6")
+  const accent=tone("#095439","#9ae7b6")
+  w.backgroundColor=tone("#f7f4ed","#101820")
+  w.url=base+"?story="+encodeURIComponent(id)
+  w.refreshAfterDate=new Date(Date.now()+30*60*1000)
+  function label(parent,text,font,color,lines=1){
+    const t=parent.addText(text)
+    t.font=font
+    t.textColor=color
+    t.lineLimit=lines
+    t.minimumScaleFactor=0.72
+  }
+  // Native stacks and text adapt together when iOS switches appearance.
+  w.setPadding(13,15,13,15)
+  const row=w.addStack()
+  const date=now.toLocaleDateString("en-US",{month:"short",day:"numeric"})
+  label(row,small?date:"Queue Up",Font.semiboldSystemFont(13),accent)
+  row.addSpacer()
+  if(!small) label(row,date,Font.mediumSystemFont(13),muted)
+  w.addSpacer()
+  const [family,variant]=title.split(" · ")
+  label(w,family,Font.boldSystemFont(small?17:21),ink,small?3:2)
+  if(!small && variant && variant!=="Original"){
+    w.addSpacer(3)
+    label(w,variant,Font.regularSystemFont(14),muted)
+  }
+  w.addSpacer()
+  const foot=w.addStack()
+  label(foot,history[id]===day?"Solved ✓":history.accepted && history.accepted[slug]===day?"LeetCode ✓":level,Font.mediumSystemFont(13),muted)
+  foot.addSpacer()
+  if(streak) label(foot,small?streak+"d":streak+"-day streak",Font.semiboldSystemFont(13),accent)
+  else if(!small) label(foot,"Up next",Font.semiboldSystemFont(13),accent)
+  w.addSpacer(8)
+  const punches=w.addStack()
+  for(let i=0;i<7;i++){
+    if(i) punches.addSpacer()
+    const punch=punches.addStack()
+    punch.size=new Size(small?11:23,9)
+    punch.cornerRadius=4
+    punch.backgroundColor=active.has(day-6+i)?accent:tone("#d8d5cb","#45535b")
+    if(i===6 && !done){
+      punch.borderWidth=2
+      punch.borderColor=tone("#a44115","#ffad80")
+    }
+  }
+  Script.setWidget(w)
+  if(config.runsInApp) await w.presentMedium()
+  Script.complete()
+}
+async function setup(){
+  const res=await fetch("/app/interviews.json")
+  if(!res.ok) throw Error()
+  const data=await res.json()
+  const pack=data.map(p=>[p.id,p.title,p.difficulty,p.slug])
+  const code="await ("+dailyWidget.toString()+")("+JSON.stringify(location.origin+"/app/")+","+JSON.stringify(pack)+")"
+  const button=document.querySelector("#copy")
+  document.querySelector("#info").textContent=pack.length+" titles stored offline. Uses your phone’s date. No password or progress data in the script."
+  button.disabled=false
+  button.onclick=async()=>{
+    try{await navigator.clipboard.writeText(code);button.textContent="Copied ✓  Open Scriptable"}
+    catch{const box=document.querySelector("#source");box.value=code;box.hidden=false;box.focus();box.select();button.textContent="Select all and copy below"}
+  }
+}
+setup().catch(()=>document.querySelector("#info").textContent="Reconnect and reload this page to finish setup.")
+</script></html>

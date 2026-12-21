@@ -2,11 +2,11 @@ const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const storage = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); return true; } catch { return false; } }
+  set(key, value) { try { localStorage.setItem(key, value); practiceSync.changed(key); return true; } catch { return false; } }
 };
 const deviceZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
 const state = {
-  userId: params.get("user_id") || storage.get("queueUpUserId") || "",
+  userId: practiceSync.hosted ? "" : params.get("user_id") || storage.get("queueUpUserId") || "",
   username: storage.get("queueUpUsername") || "",
 };
 
@@ -203,6 +203,29 @@ function today() {
 const stages = ["solve","explain","stretch"];
 const stageButtons = [...$("rounds").children];
 const keyFor = (kind,id) => kind + ":" + (state.userId || "guest") + ":" + id;
+function updateStreak(earned = false) {
+  const key = keyFor("streak-v1","days");
+  const day = Date.parse(today()) / 86400000;
+  const days = new Set((storage.get(key) || "").split(",").filter(Boolean).map(Number));
+  const note = $("streakNote");
+  note.textContent = "";
+  if (earned) storage.set(keyFor("solved",current.id),String(day));
+  if (earned && !days.has(day)) {
+    days.add(day);
+    if (!storage.set(key,[...days].join(","))) {
+      days.delete(day);
+      note.textContent = "Storage full. Streak could not be saved.";
+    }
+  }
+  for(const d of practiceSync.history().days||[]) days.add(d);
+  const done = days.has(day);
+  const last = done ? day : day - 1;
+  let count = 0;
+  while (days.has(last - count)) count++;
+  $("streakLabel").textContent = count ? count + "-day streak · " + (done ? "Today complete" : "Practice today to keep it") : "Start a streak";
+
+}
+
 function readProgress(id) {
   try {
     const saved = JSON.parse(storage.get(keyFor("practice-v1",id)));
@@ -224,6 +247,7 @@ function saveProgress() {
 
 function displayStory(id) {
   dateKey = today();
+  updateStreak();
   stopRun();
   daily = sessions[Date.parse(dateKey) / 86400000 % sessions.length];
   current = stories.find(story => story.id === id) || daily;
@@ -357,6 +381,7 @@ $("attempt").onsubmit = event => {
   const answer = [].concat(current[stages[stage]].answer);
   done[stage] = answer.length === picks[stage].length && answer.every(i => picks[stage].includes(i));
   saveProgress();
+  if (done.every(Boolean)) updateStreak(true);
   $("number").blur();
   if (done[stage]) renderStage();
   else updateAttempt(true);
@@ -392,7 +417,7 @@ function libraryItem(story) {
   const saved = story.tests ? readSession(story.id) : null;
   const passed = saved ? saved.sourcePassed : readProgress(story.id).done.every(Boolean);
   if (story.variant) label.append(element("small",story.variant));
-  const status = passed ? "Passed" : (saved?.idea || saved?.source) ? "Resume" : story.difficulty || "Warm-up";
+  const status = practiceSync.history().accepted?.[story.slug] && story.variant==="Original" ? "LeetCode ✓" : passed ? "Passed" : (saved?.idea || saved?.source) ? "Resume" : story.difficulty || "Warm-up";
   b.append(label,element("small",story === daily ? "Today · "+status : status));
   if (story === current) b.setAttribute("aria-current","true");
   b.onclick = () => { $("sheet").close(); chooseStory(story); };
@@ -535,6 +560,7 @@ async function loadPack() {
     const [day,id] = (last || "").split("/");
     const resume = day === today() && (sessions.some(s => s.id === id) || storage.get(keyFor("mode","latest")) === "warmup") ? id : null;
     displayStory(params.get("story") || resume);
+    practiceSync.start();
     checkPack();
   } catch {
     $("loading").textContent = "Connect once and reload to download the practice pack.";
@@ -728,7 +754,8 @@ function route() {
   $("refreshButton").hidden = !state.userId;
   setStatus("");
   connectivity();
-  if (tab==="queue") {
+  if(tab==="queue" && practiceSync.hosted) practiceSync.render();
+  else if (tab==="queue") {
     if (!navigator.onLine && !state.userId) {
       $("signinPanel").hidden = true;
       setStatus("Connect to link your LeetCode queue. Keep solving in Practice.");
@@ -737,13 +764,15 @@ function route() {
   if (tab==="reminders") { updateRequest(); loadSettings(); }
   window.scrollTo(0,0);
 }
-function refresh() { loadQueue().catch(error=>setStatus(error.message,true)); }
-$("refreshButton").onclick = refresh;
+function refresh() { if(practiceSync.hosted) return practiceSync.render(); loadQueue().catch(error=>setStatus(error.message,true)); }
+$("unlinkLC").onclick = () => practiceSync.link("");
+$("refreshButton").onclick = () => practiceSync.hosted ? practiceSync.link(practiceSync.history().username) : refresh();
 $("usernameInput").value = state.username;
 $("signinForm").onsubmit = async event => {
   event.preventDefault();
   const username = $("usernameInput").value.trim();
   if (!username) return;
+  if(practiceSync.hosted) return practiceSync.link(username);
   setStatus("Loading profile…");
   try {
     await bootstrapUsername(username);
@@ -765,6 +794,7 @@ window.addEventListener("hashchange",route);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) {
     connectivity();
+    if (current) updateStreak();
     if (!$("queue").hidden) refresh();
   }
   if (!document.hidden && current && dateKey!==today() && !location.search.includes("story=") && !$("sheet").open &&
