@@ -1,0 +1,707 @@
+[
+  {
+    "id": "target",
+    "title": "Subarray Sum Equals K",
+    "slug": "subarray-sum-equals-k",
+    "prompt": "Count the nonempty contiguous slices of nums whose values sum to k. Slices may overlap. Negative numbers and zeros are allowed.",
+    "limit": "Up to 20,000 values · Aim for O(n) time",
+    "starter": "def solve(nums, k):\n",
+    "tests": [
+      [
+        [
+          [
+            1,
+            -1,
+            1
+          ],
+          1
+        ],
+        3
+      ],
+      [
+        [
+          [
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        6
+      ],
+      [
+        [
+          [
+            1,
+            2,
+            3
+          ],
+          3
+        ],
+        2
+      ],
+      [
+        [
+          [
+            -3,
+            1,
+            2,
+            -3
+          ],
+          -3
+        ],
+        3
+      ],
+      [
+        [
+          [
+            5
+          ],
+          0
+        ],
+        0
+      ],
+      [
+        [
+          [
+            2,
+            -2,
+            2,
+            -2
+          ],
+          0
+        ],
+        4
+      ]
+    ],
+    "example": "The first and last 1 each count, and so does the full slice.",
+    "probe": "If two earlier prefixes have the same total, can you discard either? Explain using [0, 0, 0].",
+    "hint": "If the running total is s, look for earlier totals equal to s − k. Count how often each occurred.",
+    "ask": "Why must the lookup happen before you record the current total?",
+    "why": "For k = 0, recording first counts an empty slice at every step. Seed one empty prefix so slices starting at index zero are included.",
+    "solution": "def solve(nums, k):\n    seen = {0: 1}\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)\n        seen[total] = seen.get(total, 0) + 1\n    return count",
+    "bug": "def solve(nums, k):\n    seen = {0: 1}\n    total = count = 0\n    for x in nums:\n        total += x\n        count += seen.get(total - k, 0)\n        seen[total] = 1\n    return count",
+    "debug": "Three zeros have six valid slices. Which line loses information when a prefix repeats?",
+    "caseIndex": 1
+  },
+  {
+    "id": "heat",
+    "title": "Daily Temperatures",
+    "slug": "daily-temperatures",
+    "prompt": "For each day, return the wait in days until a strictly warmer temperature. Write 0 if it never gets warmer.",
+    "limit": "Up to 100,000 days · Aim for O(n) time",
+    "starter": "def solve(temps):\n",
+    "tests": [
+      [
+        [
+          [
+            70,
+            72,
+            71,
+            73
+          ]
+        ],
+        [
+          1,
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            70,
+            70,
+            71
+          ]
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            80
+          ]
+        ],
+        [
+          0
+        ]
+      ],
+      [
+        [
+          [
+            4,
+            3,
+            2
+          ]
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            5,
+            1,
+            2,
+            5,
+            6
+          ]
+        ],
+        [
+          4,
+          1,
+          1,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          [
+            2,
+            2
+          ]
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ],
+    "example": "The second day waits past 71 for 73.",
+    "probe": "Why can one new day settle several earlier days? Which of their indices should be checked first?",
+    "hint": "Keep the indices of days still waiting, with the most recent on top.",
+    "ask": "The inner loop can take n steps. Why is the whole algorithm still linear?",
+    "why": "Each index enters the stack once and leaves at most once. Equal temperatures must stay on the stack.",
+    "solution": "def solve(temps):\n    wait = [0] * len(temps)\n    stack = []\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] < t:\n            j = stack.pop()\n            wait[j] = i - j\n        stack.append(i)\n    return wait",
+    "bug": "def solve(temps):\n    wait = [0] * len(temps)\n    stack = []\n    for i, t in enumerate(temps):\n        while stack and temps[stack[-1]] <= t:\n            j = stack.pop()\n            wait[j] = i - j\n        stack.append(i)\n    return wait",
+    "debug": "An equal reading is settling a day too early. Predict the first wait in the buggy output.",
+    "caseIndex": 1
+  },
+  {
+    "id": "rate",
+    "title": "Minimum processing speed",
+    "slug": "koko-eating-bananas",
+    "prompt": "A machine processes one batch per hour at a fixed integer speed. A partial final hour cannot be shared with another batch. Return the lowest speed that finishes all batches in h hours.",
+    "limit": "1 ≤ batches ≤ h ≤ 10⁹ · Up to 10⁴ positive sizes",
+    "starter": "def solve(sizes, h):\n",
+    "tests": [
+      [
+        [
+          [
+            3,
+            6,
+            7,
+            11
+          ],
+          8
+        ],
+        4
+      ],
+      [
+        [
+          [
+            5,
+            5
+          ],
+          3
+        ],
+        5
+      ],
+      [
+        [
+          [
+            9
+          ],
+          2
+        ],
+        5
+      ],
+      [
+        [
+          [
+            1,
+            1,
+            1
+          ],
+          3
+        ],
+        1
+      ],
+      [
+        [
+          [
+            8,
+            8,
+            8
+          ],
+          6
+        ],
+        4
+      ],
+      [
+        [
+          [
+            1,
+            1000000000
+          ],
+          2
+        ],
+        1000000000
+      ]
+    ],
+    "example": "At speed 4 the batches need 1 + 2 + 2 + 3 hours.",
+    "probe": "How does the answer to “Can speed v finish?” change when v increases? Which half of the candidates can you eliminate?",
+    "hint": "Search possible speeds from 1 to the largest batch. Round each batch’s hours up independently.",
+    "ask": "If h equals the batch count, what must the answer be?",
+    "why": "Each batch has exactly one hour. The largest batch bounds the speed from both sides.",
+    "solution": "def solve(sizes, h):\n    lo, hi = 1, max(sizes)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        used = sum((x + mid - 1) // mid for x in sizes)\n        if used <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "bug": "def solve(sizes, h):\n    lo, hi = 1, max(sizes)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        used = sum(x // mid for x in sizes)\n        if used <= h:\n            hi = mid\n        else:\n            lo = mid + 1\n    return lo",
+    "debug": "Which speed is accepted even though two partial hours are missing?",
+    "caseIndex": 1
+  },
+  {
+    "id": "span",
+    "title": "Longest unique substring",
+    "slug": "longest-substring-without-repeating-characters",
+    "prompt": "Return the length of the longest consecutive substring of s with no repeated characters. Spaces and punctuation count.",
+    "limit": "Up to 50,000 characters · Aim for one pass",
+    "starter": "def solve(s):\n",
+    "tests": [
+      [
+        [
+          "pwwkew"
+        ],
+        3
+      ],
+      [
+        [
+          "abba"
+        ],
+        2
+      ],
+      [
+        [
+          ""
+        ],
+        0
+      ],
+      [
+        [
+          "bbbbb"
+        ],
+        1
+      ],
+      [
+        [
+          "a b! a"
+        ],
+        4
+      ],
+      [
+        [
+          "dvdf"
+        ],
+        3
+      ]
+    ],
+    "example": "Both wke and kew work. The letters in pwke are not consecutive.",
+    "probe": "What invariant lets you advance the left boundary without scanning every character again?",
+    "hint": "Track the last position of each character. A duplicate outside the current window needs no action.",
+    "ask": "How would this change if you could keep at most two occurrences of each character?",
+    "why": "Keep the two most recent positions per character. On the third occurrence, move past the older of those two without moving backward.",
+    "solution": "def solve(s):\n    last = {}\n    left = best = 0\n    for i, ch in enumerate(s):\n        if ch in last:\n            left = max(left, last[ch] + 1)\n        last[ch] = i\n        best = max(best, i - left + 1)\n    return best",
+    "bug": "def solve(s):\n    last = {}\n    left = best = 0\n    for i, ch in enumerate(s):\n        if ch in last:\n            left = last[ch] + 1\n        last[ch] = i\n        best = max(best, i - left + 1)\n    return best",
+    "debug": "When you reach the last a, what happens to the left boundary?",
+    "caseIndex": 1
+  },
+  {
+    "id": "paths",
+    "title": "Blocked grid paths",
+    "slug": "unique-paths-ii",
+    "prompt": "Count paths from the top left to the bottom right of a rectangular grid. Move only right or down. A 1 blocks a cell and a 0 is open.",
+    "limit": "Up to 100 × 100 · Use one row of extra space",
+    "starter": "def solve(grid):\n",
+    "tests": [
+      [
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            [
+              0
+            ],
+            [
+              1
+            ],
+            [
+              0
+            ]
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          [
+            [
+              1
+            ]
+          ]
+        ],
+        0
+      ],
+      [
+        [
+          [
+            [
+              0
+            ]
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        2
+      ],
+      [
+        [
+          [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        ],
+        0
+      ]
+    ],
+    "example": "The only routes pass around opposite sides of the blocked center.",
+    "probe": "If you update one row in place, what does each neighbor represent at the moment you visit a cell?",
+    "hint": "Before writing column j, its old value counts paths from above. The left value is already from this row.",
+    "ask": "Why is a blocked first column a useful test?",
+    "why": "Every cell below the obstacle in that column must stay unreachable. Skipping a blocked cell can preserve a stale count from above.",
+    "solution": "def solve(grid):\n    ways = [0] * len(grid[0])\n    ways[0] = 1\n    for row in grid:\n        for j, blocked in enumerate(row):\n            if blocked:\n                ways[j] = 0\n            elif j > 0:\n                ways[j] += ways[j - 1]\n    return ways[-1]",
+    "bug": "def solve(grid):\n    ways = [0] * len(grid[0])\n    ways[0] = 1\n    for row in grid:\n        for j, blocked in enumerate(row):\n            if blocked:\n                continue\n            elif j > 0:\n                ways[j] += ways[j - 1]\n    return ways[-1]",
+    "debug": "Watch the path count as you pass the blocked cell. Is the old value still reachable?",
+    "caseIndex": 1
+  },
+  {
+    "id": "courses",
+    "title": "Course Schedule",
+    "slug": "course-schedule",
+    "prompt": "Can you finish all n courses? Each pair [a, b] means b must be completed before a. Courses are numbered from 0 to n − 1. Return True or False.",
+    "limit": "Up to 2,000 courses and 5,000 dependencies",
+    "starter": "def solve(n, pairs):\n",
+    "tests": [
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          1,
+          []
+        ],
+        true
+      ],
+      [
+        [
+          1,
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        false
+      ],
+      [
+        [
+          4,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        ],
+        true
+      ],
+      [
+        [
+          3,
+          [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ]
+        ],
+        false
+      ]
+    ],
+    "example": "Finish 0, then 1 and 2 in either order, then 3.",
+    "probe": "If no available course remains, how do you distinguish success from a cycle? What about disconnected components?",
+    "hint": "Count unmet prerequisites. Finishing a course reduces every dependent’s count by one.",
+    "ask": "How could you return a valid course order instead?",
+    "why": "Record each course as you process it. If every course is visited the recorded order is valid. A shorter list signals a cycle.",
+    "solution": "def solve(n, pairs):\n    deps = [[] for _ in range(n)]\n    need = [0] * n\n    for a, b in pairs:\n        deps[b].append(a)\n        need[a] += 1\n    ready = [i for i in range(n) if need[i] == 0]\n    done = 0\n    while ready:\n        course = ready.pop()\n        done += 1\n        for nxt in deps[course]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                ready.append(nxt)\n    return done == n",
+    "bug": "def solve(n, pairs):\n    deps = [[] for _ in range(n)]\n    need = [0] * n\n    for a, b in pairs:\n        deps[b].append(a)\n        need[a] += 1\n    ready = [i for i in range(n) if need[i] == 0]\n    done = 0\n    while ready:\n        course = ready.pop()\n        done += 1\n        for nxt in deps[course]:\n            need[nxt] -= 1\n            if need[nxt] == 0:\n                ready.append(nxt)\n    return done > 0",
+    "debug": "One independent course is available. Does that prove the entire graph can be completed?",
+    "caseIndex": 1
+  },
+  {
+    "id": "merge",
+    "title": "Merge Intervals",
+    "slug": "merge-intervals",
+    "prompt": "Combine overlapping closed intervals and return them in order of start time. Intervals that touch at an endpoint also merge.",
+    "limit": "Up to 10,000 intervals · Aim for O(n log n) time",
+    "starter": "def solve(intervals):\n",
+    "tests": [
+      [
+        [
+          [
+            [
+              8,
+              10
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              10,
+              11
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ],
+          [
+            8,
+            11
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              9
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            9
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            [
+              1,
+              6
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              2
+            ]
+          ]
+        ],
+        [
+          [
+            1,
+            6
+          ]
+        ]
+      ]
+    ],
+    "example": "The first two ranges overlap after sorting, and 8–10 touches 10–11.",
+    "probe": "Why is it safe to compare each incoming interval with just the last output interval?",
+    "hint": "Sort by start time and keep the farthest endpoint of the open group.",
+    "ask": "If intervals were half-open, which comparison changes?",
+    "why": "For nonempty half-open intervals, a start equal to the previous end begins a new group. Use >= for the separation test.",
+    "solution": "def solve(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if not out or start > out[-1][1]:\n            out.append([start, end])\n        else:\n            out[-1][1] = max(out[-1][1], end)\n    return out",
+    "bug": "def solve(intervals):\n    out = []\n    for start, end in sorted(intervals):\n        if not out or start > out[-1][1]:\n            out.append([start, end])\n        else:\n            out[-1][1] = end\n    return out",
+    "debug": "The second range sits entirely inside the first. What happens to the right endpoint?",
+    "caseIndex": 1
+  }
+]

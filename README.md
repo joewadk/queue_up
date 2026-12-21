@@ -1,6 +1,6 @@
 # Queue Up
 
-Queue Up pairs spaced-repetition coaching with enforced focus, but the current MVP is centered on the desktop agent (mobile support remains on the roadmap).
+Queue Up opens a daily coding interview at `/app/`. Search 321 offline interviews under Problems, with two variations for each of 157 problem families. Explain your approach, write Python, predict the output and step through a failing case. Wait for **Ready offline** before leaving coverage. [Set up reminders](backend/README.md#mobile-pwa--iphone-push) through web push, ChatGPT or Calendar. The desktop focus agent remains optional.
 
 ## High-Level Purpose
 
@@ -152,7 +152,8 @@ flowchart TD
 - The desktop agent keeps `config-example.json` versioned while each contributor can keep a local `desktop-agent/config.json` for machine-specific overrides.
 - The Windows build script now runs `goversioninfo` (when installed) to bake the product metadata defined in `desktop-agent/cmd/queue-up-agent/versioninfo.json` into the executable; install it via `go install github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest` before running `desktop-agent/build-windows.ps1`.
 - Infra side includes the `infra/aws/nginx` configs that now front the Go backend with TLS/rate limiting and keep the production endpoints aligned with the desktop agent MVP.
-- Swift UI mobile screens are coming next, so keep an eye on the `mobile/` branch layout once it gets merged.
+- The backend now serves an installable mobile PWA at `/app/` with Web Push subscription endpoints for iPhone Home Screen notifications.
+- Swift UI mobile screens can still land later as a native client, but the PWA covers the first mobile access and push-notification path without requiring App Store distribution.
 - Problem catalog is already seeded with NeetCode 150 plus DSU/Queue extras and is being expanded with specialized topics (prefix sums, cumulative sums, etc.) so future assignments can drill into narrower skill slices.
 
 

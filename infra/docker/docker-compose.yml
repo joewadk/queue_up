@@ -43,6 +43,10 @@ services:
       SUBMISSION_SANITIZER_WEBHOOK_TIMEOUT_MS: "3000"
       LEETCODE_API_BASE_URL: "https://leetcode-api-pied.vercel.app"
       LEETCODE_API_TIMEOUT_MS: "4000"
+      VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:admin@queue-up.local}"
+      PUSH_DAILY_REMINDER_HOUR: "${PUSH_DAILY_REMINDER_HOUR:-9}"
     ports:
       - "8080:8080"
     depends_on:

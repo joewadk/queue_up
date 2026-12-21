@@ -2,8 +2,10 @@ package http
 
 import (
 	"context"
+	"embed"
 	"encoding/json"
 	"errors"
+	"io/fs"
 	"net/http"
 	"strconv"
 	"strings"
@@ -12,9 +14,16 @@ import (
 	"queue_up/backend/internal/store"
 )
 
-func New(db *store.DB) http.Handler {
+//go:embed static
+var staticFS embed.FS
+
+func New(db *store.DB, pushOptions PushOptions) http.Handler {
 	mux := http.NewServeMux()
 	leetCodeClient := &http.Client{Timeout: 7 * time.Second}
+	staticSubFS, err := fs.Sub(staticFS, "static")
+	if err != nil {
+		panic(err)
+	}
 
 	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
@@ -381,9 +390,31 @@ func New(db *store.DB) http.Handler {
 				"history": items,
 			})
 			return
+
+		case "push":
+			if len(parts) != 3 {
+				writeJSON(w, http.StatusNotFound, map[string]any{"error": "not found"})
+				return
+			}
+			switch parts[2] {
+			case "test":
+				handleUserTestPush(db, pushOptions)(w, r, userID)
+				return
+			case "daily":
+				handleUserDailyPush(db, pushOptions)(w, r, userID)
+				return
+			}
 		}
 
 		writeJSON(w, http.StatusNotFound, map[string]any{"error": "not found"})
+	})
+
+	mux.HandleFunc("/v1/push/vapid-public-key", handleVAPIDPublicKey(pushOptions))
+	mux.HandleFunc("/v1/push/subscriptions", handlePushSubscriptions(db))
+	mux.HandleFunc("/v1/push/settings", handleReminderSettings(db, pushOptions))
+	mux.Handle("/app/", http.StripPrefix("/app/", http.FileServer(http.FS(staticSubFS))))
+	mux.HandleFunc("/app", func(w http.ResponseWriter, r *http.Request) {
+		http.Redirect(w, r, "/app/", http.StatusMovedPermanently)
 	})
 
 	return mux

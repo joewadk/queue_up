@@ -25,6 +25,10 @@ services:
     environment:
       HTTP_ADDR: ":8080"
       DATABASE_URL: "postgres://queue_up:${POSTGRES_PASSWORD}@postgres:5432/queue_up?sslmode=disable"
+      VAPID_PUBLIC_KEY: "${VAPID_PUBLIC_KEY:-}"
+      VAPID_PRIVATE_KEY: "${VAPID_PRIVATE_KEY:-}"
+      VAPID_SUBJECT: "${VAPID_SUBJECT:-mailto:admin@queue-up.local}"
+      PUSH_DAILY_REMINDER_HOUR: "${PUSH_DAILY_REMINDER_HOUR:-9}"
     depends_on:
       postgres:
         condition: service_healthy

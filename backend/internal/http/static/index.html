@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f9f6" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131916" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Queue Up" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <title>Queue Up</title>
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <link rel="icon" href="/app/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/app/icon.svg" />
+    <link rel="stylesheet" href="/app/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <a href="/app/" class="brand"><img src="/app/icon.svg" alt="" width="32" height="32">Queue Up</a>
+        <span id="connection" role="status"></span>
+        <button class="plain" id="browse" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Problems
+        </button>
+      </header>
+      <section id="practice">
+        <article id="story" hidden>
+          <img id="landscape" src="/app/commute.webp" width="1260" height="420" alt="">
+          <div class="eyebrow"><span id="storyDate"></span><span id="offlineStatus" role="status"></span></div>
+          <h1 id="title" tabindex="-1"></h1>
+          <strong id="variant" hidden></strong>
+          <section id="interview" hidden>
+            <div id="modes" role="group" aria-label="Interview sections">
+              <button>Approach</button><button>Python</button><button>Debug</button>
+            </div>
+            <details id="brief">
+              <summary>Problem</summary>
+              <p id="question"></p>
+              <small id="limits"></small>
+              <div id="sample"><code id="sampleIn"></code><strong id="sampleOut"></strong><p id="sampleWhy"></p></div>
+            </details>
+            <div id="plan">
+              <label for="idea">How would you solve it?</label>
+              <textarea id="idea" placeholder="Describe your approach and its time and space costs…" rows="3"></textarea>
+              <button class="plain" id="probe">Ask a follow-up</button>
+              <div id="followUp" hidden>
+                <p id="probeText"></p>
+                <textarea id="defense" rows="3" aria-label="Response to follow-up" placeholder="Defend your approach or revise it…"></textarea>
+              </div>
+              <button id="implement">Write Python</button>
+            </div>
+            <div id="editor" hidden>
+              <p id="debugPrompt"></p>
+              <textarea aria-label="Python solution" id="python" rows="9" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false" wrap="soft"></textarea>
+              <div id="keyboard" aria-label="Python shortcuts"></div>
+              <div class="row">
+                <label for="testCase">Trace input</label>
+                <select id="testCase"></select>
+              </div>
+              <code id="caseInput"></code>
+              <input id="prediction" aria-label="Predict output" placeholder="Predict the output before running" autocapitalize="off" autocomplete="off">
+              <div id="runButtons"><button id="run">Run tests</button><button id="trace" class="plain">Step through</button></div>
+              <div id="verdict" role="status"></div>
+              <details id="report" hidden><summary>Test results</summary><div id="testResults"></div></details>
+              <details id="reflection"><summary>Interviewer follow-up</summary><p id="designChange"></p>
+                <textarea id="answer" rows="3" aria-label="Interview answer" placeholder="How does your solution change?"></textarea>
+                <details><summary>Compare reasoning</summary><p id="rationale"></p></details>
+              </details>
+              <button id="advance" hidden></button>
+              <small>MicroPython runs on this device. Only run code you trust. Some Python libraries are unavailable.</small>
+            </div>
+          </section>
+          <div id="rounds" role="group" aria-label="Practice steps">
+            <button>Solve</button><button>Explain</button><button>Stretch</button>
+          </div>
+          <form id="attempt">
+            <p id="prompt" tabindex="-1"></p>
+            <details id="context"><summary>Original problem</summary><p id="original"></p></details>
+            <div id="reference"></div>
+            <div class="row" id="instructions"><strong id="instruction"></strong><output id="selection"></output></div>
+            <div id="choices" role="group" aria-labelledby="prompt"></div>
+            <label id="numeric"><input id="number" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="Your answer" enterkeyhint="done"><span id="unit"></span></label>
+            <div id="feedback" role="status" hidden><strong id="result"></strong><p id="reason"></p></div>
+            <button id="check" type="submit">Check answer</button>
+          </form>
+          <div class="tools">
+            <button class="plain" id="getHint"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/></svg>Hint</button>
+            <button class="plain" id="write"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 9-9 3 3-9 9z"/></svg>Notes</button>
+            <button class="plain" id="reveal"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>Walkthrough</button>
+          </div>
+          <button class="plain" id="companion" hidden></button>
+          <a class="plain" id="direct" target="_blank" rel="noreferrer">Original on LeetCode ↗</a>
+          <button class="plain" id="reset" hidden>Start over</button>
+          <small id="progressError" role="status"></small>
+        </article>
+        <p id="loading" role="status">Loading practice…</p>
+      </section>
+
+      <dialog id="sheet" aria-labelledby="sheetTitle">
+        <div class="row"><h2 id="sheetTitle"></h2><button id="dismiss" class="plain" autofocus>Done</button></div>
+        <section id="picker" hidden>
+          <small id="offlineInfo"></small>
+          <input id="search" type="search" placeholder="Search problems or variations" aria-label="Search problems or variations" autocapitalize="off">
+          <div class="row" id="filters">
+            <select id="topic" aria-label="Topic"><option value="">All topics</option></select>
+            <select id="level" aria-label="Original difficulty"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option><option>Warm-up</option></select>
+          </div>
+          <div class="row"><small id="matchCount" role="status"></small><button class="plain" id="clearFilters">Clear</button></div>
+          <div id="library"></div><button class="plain" id="more">Show more</button>
+        </section>
+        <div id="notesPanel" hidden>
+          <p>What changes at each step? What has to stay true?</p>
+          <textarea id="notes" aria-label="My scratchpad" rows="6" placeholder="Trace a step or sketch your approach…"></textarea>
+          <small id="saveStatus" role="status"></small>
+        </div>
+        <section id="tracer" hidden>
+          <code id="traceInput"></code>
+          <pre id="traceLines"></pre>
+          <div class="row"><button class="plain" id="prevLine">Back</button><small id="counter"></small><button class="plain" id="nextLine">Next line</button></div>
+          <p id="watch"></p><small>Add print() in the editor to inspect variables. The trace shows up to 250 line events.</small>
+        </section>
+        <p id="hint" hidden></p>
+        <section id="solution" hidden>
+          <pre id="referenceCode" hidden></pre>
+          <ol id="steps"></ol>
+          <h3>One more question</h3>
+          <p id="ask"></p>
+          <details id="follow"><summary>Check my reasoning</summary><p id="why"></p></details>
+          <a class="action" id="code" target="_blank" rel="noreferrer"></a>
+        </section>
+      </dialog>
+
+      <section id="reminders" hidden>
+        <h1>Reminders</h1>
+        <p>Choose when you want to practice and how to get a reminder.</p>
+        <form id="schedule">
+          <div class="group">
+            <div class="row">
+              <label for="when">Remind me at</label>
+              <input id="when" type="time" required value="09:00">
+            </div>
+            <small id="zone"></small>
+            <fieldset><legend>Repeat on</legend><div id="days"></div></fieldset>
+          </div>
+          <div id="msg" role="status"></div>
+          <details class="group" id="chat">
+            <summary>ChatGPT reminders</summary>
+            <p>Copy this request into ChatGPT on your phone. Check that it confirms a scheduled task, then allow push notifications.</p>
+            <textarea id="request" aria-label="ChatGPT task request" readonly rows="5"></textarea>
+            <button id="copy" type="button">Copy request</button>
+            <a class="plain" href="https://chatgpt.com/" target="_blank" rel="noreferrer">Open ChatGPT ↗</a>
+            <small id="copyStatus" role="status"></small>
+            <small>Manage this task in ChatGPT. Changes here won’t update it.</small>
+          </details>
+          <details class="group" id="pushPanel">
+            <summary>Queue Up push notifications</summary>
+            <p id="pushHelp"></p>
+            <button id="notifyButton" type="submit">Turn on reminders</button>
+            <button id="off" class="plain" type="button" hidden>Turn off on this device</button>
+          </details>
+          <details class="group">
+            <summary>Calendar event</summary>
+            <p>Import a recurring 10-minute event in your calendar’s local time. Edit or remove it in Calendar.</p>
+            <button id="calendar" type="button" class="secondary">Download calendar event</button>
+          </details>
+        </form>
+      </section>
+
+      <section id="queue" hidden>
+        <div class="row">
+          <h1>LeetCode</h1>
+          <button class="plain" id="refreshButton" type="button">Refresh</button>
+        </div>
+        <small id="queueSync" role="status"></small>
+        <section id="queuePanel" class="hidden group" aria-live="polite">
+          <p id="queueDate"></p>
+          <h2 id="queueSummary"></h2>
+          <ol id="queueList"></ol>
+        </section>
+        <section id="historyPanel" class="hidden group">
+          <h2>Recently completed</h2>
+          <ul id="historyList"></ul>
+        </section>
+      </section>
+
+      <section id="signinPanel" hidden>
+        <form id="signinForm" class="group">
+          <label for="usernameInput">LeetCode username</label>
+          <input id="usernameInput" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9_\-]{1,32}" required>
+          <button type="submit">Continue</button>
+        </form>
+      </section>
+      <p id="statusText" role="status"></p>
+    </main>
+    <nav aria-label="Main">
+      <a href="#practice"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h11M4 10h7M4 15h4M10 20l1-4L20 7l3 3-9 9z"/></svg>Practice</a>
+      <a href="#queue"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/></svg>Queue</a>
+      <a href="#reminders"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0M12 2v1"/></svg>Reminders</a>
+    </nav>
+    <script src="/app/interview.js" defer></script>
+    <script src="/app/app.js" defer></script>
+  </body>
+</html>

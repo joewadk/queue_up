@@ -1,0 +1,792 @@
+[
+  {
+    "id": "lunch",
+    "title": "Lunch for two",
+    "slug": "two-sum",
+    "problem": "Two Sum",
+    "prompt": "You have a $13 lunch voucher. Pick exactly two different dishes and spend it all. Which two prices work?",
+    "data": [
+      "$4",
+      "$8",
+      "$3",
+      "$9",
+      "$6"
+    ],
+    "hint": "For each price, work out how much of the voucher would be left.",
+    "steps": [
+      "Start with $4. You need $9, so remember $4.",
+      "Neither $8 nor $3 has a partner yet. Remember both.",
+      "At $9 you need $4. You saw that price first, so $4 + $9 spends exactly $13."
+    ],
+    "ask": "What if the voucher is $12 and the only dish is $6?",
+    "why": "One dish can’t be picked twice. Look for the partner among earlier dishes before recording the current one.",
+    "level": "Warm-up",
+    "solve": {
+      "instruction": "Tap the two prices",
+      "answer": [
+        0,
+        3
+      ],
+      "retry": "Add just the two selected prices. The voucher must be spent exactly."
+    },
+    "explain": {
+      "question": "With 1,000 dishes, what can you remember to find a pair in one pass?",
+      "options": [
+        "The lowest price so far",
+        "All earlier prices",
+        "The running total"
+      ],
+      "answer": 1,
+      "explanation": "The complement can be any earlier price. A set lets you check for it before adding the current price."
+    },
+    "stretch": {
+      "question": "Now the voucher is $12. The prices are $6, $6, $6, $3 and $9. How many pairs of distinct dishes work?",
+      "unit": "pairs",
+      "answer": 4,
+      "explanation": "The three $6 dishes make three different pairs. The $3 and $9 dishes make one more.",
+      "hint": "Count pairs of dishes, not pairs of price labels. Label the three identical dishes A, B and C.",
+      "newData": true
+    }
+  },
+  {
+    "id": "platform",
+    "title": "The platform board",
+    "slug": "longest-substring-without-repeating-characters",
+    "problem": "Longest Substring Without Repeating Characters",
+    "prompt": "Trains leave in the order shown. Find the longest run of consecutive departures without seeing the same line twice.",
+    "data": [
+      "A",
+      "B",
+      "C",
+      "B",
+      "D",
+      "E"
+    ],
+    "hint": "When a line repeats, which part of your stretch can you keep?",
+    "steps": [
+      "A, B, C gives three different lines.",
+      "The second B forces you past the first B. Keep C, B.",
+      "Add D and E. C, B, D, E gives four departures, the longest stretch."
+    ],
+    "ask": "Why would starting over at the second B miss the answer?",
+    "why": "You’d lose C even though it hasn’t repeated. Move the start just past the earlier B.",
+    "level": "Core",
+    "solve": {
+      "instruction": "Tap each train in your run",
+      "answer": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "retry": "Check that the departures are consecutive and distinct. Can you extend your stretch on either side?"
+    },
+    "explain": {
+      "question": "At the second B, which departures should stay in your stretch?",
+      "options": [
+        "Just the second B",
+        "C and the second B",
+        "A, C and the second B"
+      ],
+      "answer": 1,
+      "explanation": "Drop everything through the earlier B. C is still valid, and skipping an interior stop would break the stretch."
+    },
+    "stretch": {
+      "question": "Try A, B, B, A, C. A teammate says the longest run is four trains. How long is it really?",
+      "unit": "departures",
+      "answer": 3,
+      "explanation": "B, A, C gives three. When A repeats, its old position is outside your run. Moving the start backward would let both Bs back in.",
+      "hint": "After the second B, draw a line through all the departures you dropped. Don’t bring them back.",
+      "newData": true
+    }
+  },
+  {
+    "id": "studio",
+    "title": "Studio bookings",
+    "slug": "merge-intervals",
+    "problem": "Merge Intervals",
+    "prompt": "A studio has four bookings today. Combine overlapping or touching bookings. During which stretches is the studio continuously in use?",
+    "data": [
+      "9–11",
+      "10–12",
+      "14–16",
+      "12–13"
+    ],
+    "hint": "Put the bookings in start-time order first.",
+    "steps": [
+      "9–11 and 10–12 overlap, so the first stretch runs from 9 to 12.",
+      "12–13 starts as that stretch ends. Extend it to 13.",
+      "There’s a gap before 14. The two stretches are 9–13 and 14–16."
+    ],
+    "ask": "Would a new booking from 10 to 11 change the result?",
+    "why": "No. It sits inside 9–13. Keep the later end time when combining bookings.",
+    "level": "Core",
+    "solve": {
+      "options": [
+        "9–12 and 12–16",
+        "9–13 and 14–16",
+        "9–16"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Trace the clock from noon to 14. Where is the room actually empty?"
+    },
+    "explain": {
+      "question": "Once the bookings are sorted by start time, how do you update a stretch when another booking overlaps?",
+      "options": [
+        "Keep the later end time",
+        "Always take the new end time",
+        "Add the booking’s duration"
+      ],
+      "answer": 0,
+      "explanation": "A shorter booking may sit entirely inside the stretch. Its end must never shrink the time covered."
+    },
+    "stretch": {
+      "question": "Add 11–15 to the original bookings. How many hours are now occupied, counting overlap only once?",
+      "unit": "hours",
+      "answer": 7,
+      "explanation": "11–15 connects the two stretches. The room is in continuous use from 9 until 16.",
+      "hint": "Mark each hour covered by any booking once, including the new one."
+    }
+  },
+  {
+    "id": "rooftops",
+    "title": "Rooftop gardens",
+    "slug": "house-robber",
+    "problem": "House Robber",
+    "prompt": "Each roof can grow the number of plants shown. Neighboring gardens would shade each other. Which roofs give you the most plants without using adjacent roofs?",
+    "data": [
+      "4",
+      "7",
+      "5",
+      "3",
+      "6"
+    ],
+    "hint": "At each roof, compare skipping it with using it plus the best total two roofs back.",
+    "steps": [
+      "With one roof the best is 4. With two, it’s 7.",
+      "The third brings the best to 4 + 5 = 9. The fourth can make 7 + 3 = 10.",
+      "The last roof plus the best through roof three gives 6 + 9 = 15. Choose roofs 1, 3 and 5."
+    ],
+    "ask": "Why can’t you always start with the biggest garden?",
+    "why": "Picking 7 rules out both 4 and 5. Even with 6 at the end, that gives only 13.",
+    "level": "Core",
+    "solve": {
+      "instruction": "Tap the roofs you’d use",
+      "answer": [
+        0,
+        2,
+        4
+      ],
+      "retry": "Check for neighboring roofs. Compare keeping a big middle roof with taking both of its neighbors."
+    },
+    "explain": {
+      "question": "A sixth roof holds 8 plants. Which earlier result gives the best total if you take this roof?",
+      "options": [
+        "Best through roof 5",
+        "Best through roof 4",
+        "Only the plants on roof 4"
+      ],
+      "answer": 1,
+      "explanation": "Roof 5 is adjacent. The best total through roof 4 is 10, so taking roof 6 gives 18."
+    },
+    "stretch": {
+      "question": "Back to the original five roofs. The first and last now touch. What is the best total?",
+      "unit": "plants",
+      "answer": 13,
+      "explanation": "Exclude the first roof and you can take 7 + 6. Exclude the last and the best is 10. Every valid plan belongs to at least one of these groups.",
+      "hint": "Compare two rows of four roofs. Leave off the first roof in one row and the last roof in the other."
+    }
+  },
+  {
+    "id": "badges",
+    "title": "Backstage passes",
+    "slug": "contains-duplicate",
+    "problem": "Contains Duplicate",
+    "prompt": "Each pass may enter only once. Read the scans from left to right. Is there a second entry on the same pass? Stop as soon as you know.",
+    "data": [
+      "17",
+      "42",
+      "31",
+      "42",
+      "17"
+    ],
+    "hint": "Keep a list of the pass numbers already inside.",
+    "steps": [
+      "The first three passes are all different. Remember 17, 42 and 31.",
+      "The fourth scan is 42. That pass is already inside, so you can stop."
+    ],
+    "ask": "If every pass were unique, when could you be sure?",
+    "why": "Only after the final scan. Any unread pass might duplicate an earlier one.",
+    "level": "Warm-up",
+    "solve": {
+      "instruction": "Tap the first scan that must be rejected",
+      "answer": [
+        3
+      ],
+      "retry": "The first scan of a number is valid. Stop at the earliest repeat."
+    },
+    "explain": {
+      "question": "You only need to detect repeats within the previous 100 scans. Which record can you safely discard?",
+      "options": [
+        "The smallest pass number",
+        "Any number after it repeats",
+        "A pass whose last scan left the window"
+      ],
+      "answer": 2,
+      "explanation": "Recency matters. An older occurrence can expire while a newer one is still in the window."
+    },
+    "stretch": {
+      "question": "A scan is rejected if the pass appeared in the preceding two scans, even if rejected. For A, B, A, C, A, what happens on scan five?",
+      "options": [
+        "Reject it",
+        "Allow it"
+      ],
+      "answer": 0,
+      "explanation": "Scan three refreshed A, even though it was rejected. When scan one expires, deleting A entirely would be a bug.",
+      "hint": "Write down the two most recent scans after each attempt, even when one is rejected.",
+      "newData": true
+    }
+  },
+  {
+    "id": "stamps",
+    "title": "The stamp collector",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "problem": "Best Time to Buy and Sell Stock",
+    "prompt": "A stamp’s price changes each day. You can buy once and sell on a later day, or do nothing. What’s the biggest profit you can make?",
+    "data": [
+      "$8",
+      "$3",
+      "$6",
+      "$2",
+      "$7",
+      "$4"
+    ],
+    "hint": "For each possible sale, remember the cheapest earlier purchase.",
+    "steps": [
+      "Buying at $3 and selling at $6 gives $3 profit.",
+      "The next price, $2, is a better buying opportunity.",
+      "Selling at $7 gives $5 profit. The final $4 cannot beat that."
+    ],
+    "ask": "Why can’t you claim a $6 profit from $2 and $8?",
+    "why": "The $8 day came first. A sale has to follow the purchase.",
+    "level": "Core",
+    "solve": {
+      "instruction": "Tap the purchase day and sale day",
+      "answer": [
+        3,
+        4
+      ],
+      "retry": "The purchase must come first. Compare each sale with the cheapest earlier price."
+    },
+    "explain": {
+      "question": "If prices arrive one day at a time, which two facts are enough?",
+      "options": [
+        "Lowest price and best profit so far",
+        "Highest and lowest prices",
+        "Last price and best profit"
+      ],
+      "answer": 0,
+      "explanation": "The running low can fund each later sale. Keeping the best profit preserves a good trade even after a new low."
+    },
+    "stretch": {
+      "question": "You may now complete two trades, one at a time. How much can you earn on the original days?",
+      "unit": "dollars",
+      "answer": 8,
+      "explanation": "Buy at $3 and sell at $6, then buy at $2 and sell at $7. The two rising stretches earn $3 and $5.",
+      "hint": "Mark each rise between consecutive days. Can two trades capture all the rises?"
+    }
+  },
+  {
+    "id": "tiles",
+    "title": "A narrow hallway",
+    "slug": "climbing-stairs",
+    "problem": "Climbing Stairs",
+    "prompt": "A hallway is five feet long and one foot wide. Cover it exactly with one-foot or two-foot tiles, laid end to end. How many different orders are possible?",
+    "data": [
+      "1 ft",
+      "2 ft"
+    ],
+    "hint": "Group the layouts by the length of their final tile.",
+    "steps": [
+      "There’s one layout for one foot and two layouts for two feet.",
+      "A three-foot hallway has 2 + 1 = 3 layouts. Four feet has 3 + 2 = 5.",
+      "Finish with a short tile after four feet or a long tile after three. That gives 5 + 3 = 8."
+    ],
+    "ask": "How many layouts would a sixth foot allow?",
+    "why": "There are 8 ways to reach five feet and 5 ways to reach four. The total is 13.",
+    "level": "Core",
+    "solve": {
+      "options": [
+        "5 orders",
+        "8 orders",
+        "10 orders"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Try grouping layouts by their last tile. A one-foot ending and a two-foot ending can’t overlap."
+    },
+    "explain": {
+      "question": "Why can you add the count of four-foot layouts to the count of three-foot layouts?",
+      "options": [
+        "Every layout has exactly one final tile length",
+        "The two tiles have different areas",
+        "The shorter tile must come first"
+      ],
+      "answer": 0,
+      "explanation": "Removing the final tile leaves a shorter valid layout. Each original layout appears in exactly one group."
+    },
+    "stretch": {
+      "question": "No seam may land at the three-foot mark. How many five-foot layouts remain?",
+      "unit": "layouts",
+      "answer": 2,
+      "explanation": "A tile has to bridge from foot 2 to foot 4. There are two ways to fill the first two feet, and the last foot is fixed.",
+      "hint": "Which tile can cross the three-foot mark without ending there?"
+    }
+  },
+  {
+    "id": "letters",
+    "title": "The sign painter",
+    "slug": "valid-anagram",
+    "problem": "Valid Anagram",
+    "prompt": "A painter has one wooden tile for each letter of the first sign. Can she rearrange all the tiles to spell the second sign exactly?",
+    "data": [
+      "BALLOON",
+      "BALOONN"
+    ],
+    "hint": "A letter can appear on both signs in different quantities.",
+    "steps": [
+      "Both signs use seven letters, so length alone won’t settle it.",
+      "The first has two L tiles and one N. The second needs one L and two Ns.",
+      "No. She would have an extra L and be short one N."
+    ],
+    "ask": "Would checking only which letters appear work?",
+    "why": "Both signs have the same distinct letters. You need the count of each letter.",
+    "level": "Warm-up",
+    "solve": {
+      "options": [
+        "Yes, exactly",
+        "No, one tile needs replacing",
+        "No, two tiles need replacing"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Compare the number of L and N tiles separately."
+    },
+    "explain": {
+      "question": "Which test works for any pair of signs, including repeated letters?",
+      "options": [
+        "Equal length and same distinct letters",
+        "Same first and last letter",
+        "Equal count for every letter"
+      ],
+      "answer": 2,
+      "explanation": "Matching each quantity ensures every tile can be used once. The same distinct letters can have different quantities."
+    },
+    "stretch": {
+      "question": "You may replace a tile with any other letter. How many replacements turn AABBCD into BCCDDD?",
+      "unit": "replacements",
+      "answer": 3,
+      "explanation": "There are two surplus As and one surplus B. Convert them into one C and two Ds.",
+      "hint": "Cross off matching copies of each letter. Count what’s left on just one side.",
+      "newData": true
+    }
+  },
+  {
+    "id": "river",
+    "title": "The river route",
+    "slug": "maximum-subarray",
+    "problem": "Maximum Subarray",
+    "prompt": "A boat gains or loses points on each river section. Choose at least one section and travel through consecutive sections only. What’s the highest total?",
+    "data": [
+      "−3",
+      "+4",
+      "−1",
+      "+5",
+      "−9",
+      "+2"
+    ],
+    "hint": "When does carrying the previous total make the next section worse?",
+    "steps": [
+      "Drop the opening loss. Start with +4, take −1 and then +5 to reach 8.",
+      "After −9 the running total falls to −1. Start fresh at +2.",
+      "The best stretch is +4, −1, +5 for 8 points."
+    ],
+    "ask": "What if every section loses points?",
+    "why": "Choose the single smallest loss. You must travel at least one section.",
+    "level": "Core",
+    "solve": {
+      "instruction": "Tap all sections in your best stretch",
+      "answer": [
+        1,
+        2,
+        3
+      ],
+      "retry": "Your stretch must be unbroken. A small loss might be worth keeping between two larger gains."
+    },
+    "explain": {
+      "question": "When is it safe to discard a stretch before taking the next section?",
+      "options": [
+        "Whenever the latest section is negative",
+        "When the whole running sum is negative",
+        "Only when the next section is positive"
+      ],
+      "answer": 1,
+      "explanation": "A negative prefix makes every future extension worse. A single negative section can still belong to the best stretch."
+    },
+    "stretch": {
+      "question": "You must now travel at least four consecutive sections. What’s the best total?",
+      "unit": "points",
+      "answer": 5,
+      "explanation": "The four-section totals are 5, −1 and −3. Both five-section totals and the full route are lower.",
+      "hint": "Compare the totals of all windows of lengths four, five and six."
+    }
+  },
+  {
+    "id": "cases",
+    "title": "Nested cases",
+    "slug": "valid-parentheses",
+    "problem": "Valid Parentheses",
+    "prompt": "A prop travels inside nested cases. A case can close only when every case opened inside it has closed. Is this packing log possible?",
+    "data": [
+      "Open red",
+      "Open blue",
+      "Close red",
+      "Close blue"
+    ],
+    "hint": "Which case must close first after the second action?",
+    "steps": [
+      "Red opens and then blue opens inside red.",
+      "The next action tries to close red while blue is still open. The log is impossible."
+    ],
+    "ask": "Is it enough to count the opens and closes of each color?",
+    "why": "No. The counts match here. The most recently opened case must close first, and no cases can remain open at the end.",
+    "level": "Warm-up",
+    "solve": {
+      "instruction": "Tap the first impossible action",
+      "answer": [
+        2
+      ],
+      "retry": "Imagine which case you can reach after each action."
+    },
+    "explain": {
+      "question": "Which fact tells you whether a close is legal?",
+      "options": [
+        "Which color opened first",
+        "How many cases are open",
+        "The most recently opened unclosed color"
+      ],
+      "answer": 2,
+      "explanation": "Only the innermost case can close. Keep earlier cases in order for the next close."
+    },
+    "stretch": {
+      "question": "You may remove actions but cannot reorder them. How many actions must you remove to make this log complete and valid?",
+      "unit": "actions",
+      "answer": 2,
+      "explanation": "Remove both actions of either color. One removal leaves an odd number of actions, so a case cannot be paired.",
+      "hint": "Every opening needs a matching close. Could the remaining log have an odd length?"
+    }
+  },
+  {
+    "id": "lamps",
+    "title": "Festival lights",
+    "slug": "product-of-array-except-self",
+    "problem": "Product of Array Except Self",
+    "prompt": "Each booth offers the number of lamp colors shown. One booth closes. For each possible closure in order, how many ways can you choose one color at every remaining booth? Try without division.",
+    "data": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "hint": "Multiply the choices to the left and to the right of each closed booth separately.",
+    "steps": [
+      "Without booth one there are 3 × 4 × 5 = 60 choices. Without booth two there are 2 × 4 × 5 = 40.",
+      "Without booth three there are 2 × 3 × 5 = 30. Without booth four there are 2 × 3 × 4 = 24.",
+      "In order the totals are 60, 40, 30 and 24."
+    ],
+    "ask": "If booth two has zero choices, which closure still allows a selection?",
+    "why": "Only closing booth two removes the zero. That leaves 40 ways. Multiplying each side also works with zeros.",
+    "level": "Core",
+    "solve": {
+      "options": [
+        "60, 40, 30, 24",
+        "24, 30, 40, 60",
+        "60, 40, 24, 30"
+      ],
+      "answer": [
+        0
+      ],
+      "retry": "When the booth with two choices closes, the other three still contribute independently."
+    },
+    "explain": {
+      "question": "Which information avoids recomputing all the products for each closure?",
+      "options": [
+        "Only the largest factor",
+        "Products before and after each booth",
+        "The sum of all counts"
+      ],
+      "answer": 1,
+      "explanation": "Multiply everything before a booth by everything after it. Two passes reuse the work without division."
+    },
+    "stretch": {
+      "question": "Two different booths now have zero choices. How many single closures still allow a selection?",
+      "options": [
+        "One",
+        "Two",
+        "None"
+      ],
+      "answer": 2,
+      "explanation": "Closing either zero still leaves the other. Every remaining product includes a zero.",
+      "hint": "Think about what happens to the other zero when one booth closes."
+    }
+  },
+  {
+    "id": "radio",
+    "title": "The radio check",
+    "slug": "valid-palindrome",
+    "problem": "Valid Palindrome",
+    "prompt": "A radio operator removes spaces and punctuation and ignores case. Does this message read the same in both directions?",
+    "data": [
+      "Never odd, or even!"
+    ],
+    "hint": "Compare the first and last letters, then move inward.",
+    "steps": [
+      "Ignore punctuation and spacing to get neveroddoreven.",
+      "The outer pairs match in order — n, e, v, e, r, o and d. Yes, it reads the same both ways."
+    ],
+    "ask": "Do you have to write a cleaned copy first?",
+    "why": "No. Move inward from both ends, skipping punctuation and spaces as you go.",
+    "level": "Warm-up",
+    "solve": {
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "answer": [
+        0
+      ],
+      "retry": "Skip spaces, punctuation and letter case, then compare the two ends."
+    },
+    "explain": {
+      "question": "Which check uses constant extra space?",
+      "options": [
+        "Build a reversed copy",
+        "Compare inward, skipping separators",
+        "Count each letter"
+      ],
+      "answer": 1,
+      "explanation": "Two positions are enough. Counting letters loses the order that determines the answer."
+    },
+    "stretch": {
+      "question": "You may delete one letter in ABCCBAB. At the first mismatch, what general rule handles either possible deletion?",
+      "options": [
+        "Always skip the left letter",
+        "Always skip the right letter",
+        "Test both remaining ranges"
+      ],
+      "answer": 2,
+      "explanation": "A valid repair must remove one of the mismatched ends. Removing the last B gives ABCCBA. For the reversed input you need the opposite choice.",
+      "hint": "Consider reversing the example. Would your rule still work?",
+      "newData": true
+    }
+  },
+  {
+    "id": "kiosk",
+    "title": "The ticket kiosk",
+    "prompt": "A kiosk sells rides in packs of 1, 3 or 4. Buy exactly 6 rides using the fewest packs. You can buy a pack size more than once.",
+    "data": [
+      "1",
+      "3",
+      "4"
+    ],
+    "problem": "Coin Change",
+    "slug": "coin-change",
+    "hint": "Compare the leftovers after buying a 4-pack and a 3-pack.",
+    "steps": [
+      "Taking 4 leaves 2. Only two singles can fill that gap.",
+      "Taking 3 leaves another 3. Two packs suffice, and no single pack contains 6."
+    ],
+    "ask": "How would you detect an impossible total without single rides?",
+    "why": "Mark totals as unreachable until you can build them from a reachable smaller total. Start with zero packs for zero rides.",
+    "level": "Challenge",
+    "solve": {
+      "options": [
+        "4 + 1 + 1",
+        "3 + 3",
+        "3 + 1 + 1 + 1"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Compare the number of packs, not the number of rides."
+    },
+    "explain": {
+      "question": "Which rule always gives the fewest packs for a positive target?",
+      "options": [
+        "Take the largest pack that fits",
+        "Use the fewest distinct sizes",
+        "Try each last pack and minimize the cost of the remainder plus one"
+      ],
+      "answer": 2,
+      "explanation": "Every purchase has a last pack. An optimal purchase has to solve its smaller remainder optimally, or you could improve it."
+    },
+    "stretch": {
+      "question": "Now packs hold 1, 4 or 6 rides. What’s the smallest target where always taking the largest pack that fits uses too many packs?",
+      "unit": "rides",
+      "answer": 8,
+      "explanation": "At 8, the greedy choice gives 6 + 1 + 1. Two 4s do better. Below 4 you only have singles. At 4 and 6 one pack works, and 5 and 7 each need two.",
+      "hint": "Start at 6. Compare the number of packs after taking 6 first with taking 4 first.",
+      "newData": true
+    }
+  },
+  {
+    "id": "loop",
+    "title": "Last bus around",
+    "prompt": "A bus starts empty at any stop. Each number is fuel gained minus fuel used to reach the next stop. Travel right, wrapping around. Which start completes a lap without going negative?",
+    "data": [
+      "−2",
+      "−1",
+      "+4",
+      "−2",
+      "+1"
+    ],
+    "problem": "Gas Station",
+    "slug": "gas-station",
+    "hint": "Write the tank balance after each leg. Check through the return to your start.",
+    "steps": [
+      "Start at stop 3. The balances after stops 3, 4 and 5 are 4, 2 and 3.",
+      "After stops 1 and 2 they’re 1 and 0. Stop 5 would run out at stop 1. All other starts immediately lose fuel."
+    ],
+    "ask": "How can a single scan find a candidate?",
+    "why": "Each time the running balance becomes negative, reset it to zero and try the following stop. Check the total balance separately.",
+    "level": "Challenge",
+    "solve": {
+      "instruction": "Tap your starting stop",
+      "answer": [
+        2
+      ],
+      "retry": "Test the balance after wrapping around. You can reach zero but never drop below it."
+    },
+    "explain": {
+      "question": "A trial from stop i first goes negative after stop j, before wrapping around. Which starts can you rule out?",
+      "options": [
+        "Only stop i",
+        "All stops from i through j",
+        "Only stops with negative values"
+      ],
+      "answer": 1,
+      "explanation": "You reached each intermediate stop with a nonnegative balance. Starting there empty can only make the balance at j worse."
+    },
+    "stretch": {
+      "question": "Add 1 to every leg’s net fuel. How many starts now work?",
+      "unit": "starts",
+      "answer": 3,
+      "explanation": "The values become −1, 0, +5, −1, +2. Stops 2, 3 and 5 all work.",
+      "hint": "Rewrite the five numbers, then test every start whose first value is at least zero."
+    }
+  },
+  {
+    "id": "signal",
+    "title": "Signal repairs",
+    "prompt": "A → B means repair A before B. With unlimited crews, each repair takes one hour. How soon can all five repairs finish?",
+    "data": [
+      "A → C",
+      "B → C",
+      "C → D",
+      "B → E"
+    ],
+    "problem": "Parallel Courses III",
+    "slug": "parallel-courses-iii",
+    "hint": "Draw the repairs in rows by start time. A repair waits for every incoming arrow.",
+    "steps": [
+      "Start A and B together. At hour 1, C and E can begin.",
+      "At hour 2, D begins. The chain A → C → D forces at least three hours, and this plan achieves it."
+    ],
+    "ask": "What if D must also precede B?",
+    "why": "B, C and D now form a cycle. None of the three can finish first.",
+    "level": "Challenge",
+    "solve": {
+      "options": [
+        "2 hours",
+        "3 hours",
+        "4 hours"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Can C start before the first hour ends? D must wait for C."
+    },
+    "explain": {
+      "question": "B now takes 4 hours and A takes 2. When can C start?",
+      "options": [
+        "At hour 2",
+        "At hour 6",
+        "At hour 4"
+      ],
+      "answer": 2,
+      "explanation": "C waits for the later finish, not the sum. A and B start together."
+    },
+    "stretch": {
+      "question": "A takes 2 hours, B takes 4 and E takes 3. Add E → D. Everything else takes one hour each. How long does the whole job take?",
+      "unit": "hours",
+      "answer": 8,
+      "explanation": "C finishes at hour 5 and E finishes at hour 7. D waits for both and runs from hour 7 to 8.",
+      "hint": "Write the finish time of each repair. D has to wait for two repairs."
+    }
+  },
+  {
+    "id": "luggage",
+    "title": "Bags in transit",
+    "prompt": "Load bags in order onto two trains. Each takes a consecutive group. What’s the smallest weight limit that works for both trains?",
+    "data": [
+      "7",
+      "2",
+      "5",
+      "10",
+      "8"
+    ],
+    "problem": "Split Array Largest Sum",
+    "slug": "split-array-largest-sum",
+    "hint": "Try a limit of 16. Pack each train as far as you can. Do two trains suffice?",
+    "steps": [
+      "The total is 32, so the limit must be at least 16.",
+      "At 17, the first train can take at most 7 + 2 + 5. That leaves 18 for the second.",
+      "At 18 the split works. Every lower limit fails, since 17 already fails."
+    ],
+    "ask": "What assumption makes filling a train as far as possible safe?",
+    "why": "Weights are nonnegative. Moving one more bag onto this train can only reduce the load left for later trains.",
+    "level": "Challenge",
+    "solve": {
+      "options": [
+        "16",
+        "18",
+        "20"
+      ],
+      "answer": [
+        1
+      ],
+      "retry": "Try loading the first three bags together. Can the remaining pair fit?"
+    },
+    "explain": {
+      "question": "For a fixed limit, why can you fill the first train as far as possible?",
+      "options": [
+        "Any shorter first load leaves at least as much to carry",
+        "The two train loads must be equal",
+        "The heaviest bag has to go first"
+      ],
+      "answer": 0,
+      "explanation": "All weights are positive. Moving a bag from the start of the next group into spare space never increases the remaining load."
+    },
+    "stretch": {
+      "question": "Try three trains instead. What’s the smallest possible limit?",
+      "unit": "weight limit",
+      "answer": 14,
+      "explanation": "At 13 you need four groups, [7, 2], [5], [10], [8]. At 14 the first three bags fit together and the other two each get a train.",
+      "hint": "Try a limit of 13, then 14. For each limit, count the trains you need."
+    }
+  }
+]

@@ -28,7 +28,13 @@ func main() {
 	db.ConfigureSubmissionSanitizerWebhook(cfg.SubmissionSanitizerWebhookURL, cfg.SubmissionSanitizerWebhookTimeout)
 	db.ConfigureLeetCodeAPI(cfg.LeetCodeAPIBaseURL, cfg.LeetCodeAPITimeout)
 
-	h := server.New(db)
+	pushOptions := server.PushOptions{
+		VAPIDPublicKey:    cfg.VAPIDPublicKey,
+		VAPIDPrivateKey:   cfg.VAPIDPrivateKey,
+		VAPIDSubject:      cfg.VAPIDSubject,
+		DailyReminderHour: cfg.DailyReminderHour,
+	}
+	h := server.New(db, pushOptions)
 	srv := &http.Server{
 		Addr:              cfg.HTTPAddr,
 		Handler:           h,
@@ -44,6 +50,7 @@ func main() {
 
 	ctx, stop := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer stop()
+	server.StartDailyReminderLoop(ctx, db, pushOptions)
 	<-ctx.Done()
 
 	shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)

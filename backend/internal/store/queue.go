@@ -17,10 +17,12 @@ type QueueItem struct {
 	URL         string `json:"url"`
 	Difficulty  string `json:"difficulty"`
 	IsCompleted bool   `json:"is_completed"`
+	IsSkipped   bool   `json:"is_skipped,omitempty"`
 }
-//get the daily queue for a user on a specific date, defaulting to today if no date is provided. 
-//handles timezone conversion based on the user's settings. 
-//returns the queue along with the date it corresponds to (in case of timezone adjustments)
+
+// get the daily queue for a user on a specific date, defaulting to today if no date is provided.
+// handles timezone conversion based on the user's settings.
+// returns the queue along with the date it corresponds to (in case of timezone adjustments)
 func (db *DB) GetDailyQueue(ctx context.Context, userID string, date *time.Time) (time.Time, []QueueItem, error) {
 	tx, err := db.pool.BeginTx(ctx, pgx.TxOptions{})
 	if err != nil {
@@ -54,7 +56,8 @@ func (db *DB) GetDailyQueue(ctx context.Context, userID string, date *time.Time)
 			p.title,
 			p.url,
 			p.difficulty,
-			(da.status = 'COMPLETED') AS is_completed
+			(da.status = 'COMPLETED') AS is_completed,
+			(da.status = 'SKIPPED') AS is_skipped
 		FROM daily_assignments da
 		JOIN problems p ON p.id = da.problem_id
 		WHERE da.user_id = $1
@@ -77,6 +80,7 @@ func (db *DB) GetDailyQueue(ctx context.Context, userID string, date *time.Time)
 			&q.URL,
 			&q.Difficulty,
 			&q.IsCompleted,
+			&q.IsSkipped,
 		); err != nil {
 			return time.Time{}, nil, fmt.Errorf("scan daily queue: %w", err)
 		}

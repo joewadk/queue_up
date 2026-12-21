@@ -1,0 +1,950 @@
+{
+  "1": {
+    "family": "Contains Duplicate",
+    "slug": "contains-duplicate",
+    "difficulty": "Easy",
+    "topic": "ARRAY_HASHING"
+  },
+  "2": {
+    "family": "Valid Anagram",
+    "slug": "valid-anagram",
+    "difficulty": "Easy",
+    "topic": "ARRAY_HASHING"
+  },
+  "3": {
+    "family": "Two Sum",
+    "slug": "two-sum",
+    "difficulty": "Easy",
+    "topic": "ARRAY_HASHING"
+  },
+  "4": {
+    "family": "Group Anagrams",
+    "slug": "group-anagrams",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "5": {
+    "family": "Top K Frequent Elements",
+    "slug": "top-k-frequent-elements",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "6": {
+    "family": "Product of Array Except Self",
+    "slug": "product-of-array-except-self",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "7": {
+    "family": "Valid Sudoku",
+    "slug": "valid-sudoku",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "8": {
+    "family": "Longest Consecutive Sequence",
+    "slug": "longest-consecutive-sequence",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "9": {
+    "family": "Implement Stack using Queues",
+    "slug": "implement-stack-using-queues",
+    "difficulty": "Easy",
+    "topic": "QUEUE"
+  },
+  "10": {
+    "family": "Moving Average from Data Stream",
+    "slug": "moving-average-from-data-stream",
+    "difficulty": "Easy",
+    "topic": "QUEUE"
+  },
+  "11": {
+    "family": "Design Circular Queue",
+    "slug": "design-circular-queue",
+    "difficulty": "Medium",
+    "topic": "QUEUE"
+  },
+  "12": {
+    "family": "Number of Recent Calls",
+    "slug": "number-of-recent-calls",
+    "difficulty": "Easy",
+    "topic": "QUEUE"
+  },
+  "13": {
+    "family": "Valid Palindrome",
+    "slug": "valid-palindrome",
+    "difficulty": "Easy",
+    "topic": "TWO_POINTERS"
+  },
+  "14": {
+    "family": "Two Sum II",
+    "slug": "two-sum-ii-input-array-is-sorted",
+    "difficulty": "Medium",
+    "topic": "TWO_POINTERS"
+  },
+  "15": {
+    "family": "3Sum",
+    "slug": "3sum",
+    "difficulty": "Medium",
+    "topic": "TWO_POINTERS"
+  },
+  "16": {
+    "family": "Container With Most Water",
+    "slug": "container-with-most-water",
+    "difficulty": "Medium",
+    "topic": "TWO_POINTERS"
+  },
+  "17": {
+    "family": "Trapping Rain Water",
+    "slug": "trapping-rain-water",
+    "difficulty": "Hard",
+    "topic": "TWO_POINTERS"
+  },
+  "18": {
+    "family": "Best Time to Buy and Sell Stock",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "difficulty": "Easy",
+    "topic": "SLIDING_WINDOW"
+  },
+  "19": {
+    "family": "Longest Substring Without Repeating Characters",
+    "slug": "longest-substring-without-repeating-characters",
+    "difficulty": "Medium",
+    "topic": "SLIDING_WINDOW"
+  },
+  "20": {
+    "family": "Longest Repeating Character Replacement",
+    "slug": "longest-repeating-character-replacement",
+    "difficulty": "Medium",
+    "topic": "SLIDING_WINDOW"
+  },
+  "21": {
+    "family": "Permutation in String",
+    "slug": "permutation-in-string",
+    "difficulty": "Medium",
+    "topic": "SLIDING_WINDOW"
+  },
+  "22": {
+    "family": "Minimum Window Substring",
+    "slug": "minimum-window-substring",
+    "difficulty": "Hard",
+    "topic": "SLIDING_WINDOW"
+  },
+  "23": {
+    "family": "Sliding Window Maximum",
+    "slug": "sliding-window-maximum",
+    "difficulty": "Hard",
+    "topic": "SLIDING_WINDOW"
+  },
+  "24": {
+    "family": "Valid Parentheses",
+    "slug": "valid-parentheses",
+    "difficulty": "Easy",
+    "topic": "STACK"
+  },
+  "25": {
+    "family": "Min Stack",
+    "slug": "min-stack",
+    "difficulty": "Medium",
+    "topic": "STACK"
+  },
+  "26": {
+    "family": "Evaluate Reverse Polish Notation",
+    "slug": "evaluate-reverse-polish-notation",
+    "difficulty": "Medium",
+    "topic": "STACK"
+  },
+  "27": {
+    "family": "Generate Parentheses",
+    "slug": "generate-parentheses",
+    "difficulty": "Medium",
+    "topic": "STACK"
+  },
+  "28": {
+    "family": "Daily Temperatures",
+    "slug": "daily-temperatures",
+    "difficulty": "Medium",
+    "topic": "STACK"
+  },
+  "29": {
+    "family": "Car Fleet",
+    "slug": "car-fleet",
+    "difficulty": "Medium",
+    "topic": "STACK"
+  },
+  "30": {
+    "family": "Largest Rectangle in Histogram",
+    "slug": "largest-rectangle-in-histogram",
+    "difficulty": "Hard",
+    "topic": "STACK"
+  },
+  "31": {
+    "family": "Reverse Linked List",
+    "slug": "reverse-linked-list",
+    "difficulty": "Easy",
+    "topic": "LINKED_LIST"
+  },
+  "32": {
+    "family": "Merge Two Sorted Lists",
+    "slug": "merge-two-sorted-lists",
+    "difficulty": "Easy",
+    "topic": "LINKED_LIST"
+  },
+  "33": {
+    "family": "Reorder List",
+    "slug": "reorder-list",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "34": {
+    "family": "Remove Nth Node From End of List",
+    "slug": "remove-nth-node-from-end-of-list",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "35": {
+    "family": "Copy List with Random Pointer",
+    "slug": "copy-list-with-random-pointer",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "36": {
+    "family": "Add Two Numbers",
+    "slug": "add-two-numbers",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "37": {
+    "family": "Linked List Cycle",
+    "slug": "linked-list-cycle",
+    "difficulty": "Easy",
+    "topic": "LINKED_LIST"
+  },
+  "38": {
+    "family": "Find the Duplicate Number",
+    "slug": "find-the-duplicate-number",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "39": {
+    "family": "LRU Cache",
+    "slug": "lru-cache",
+    "difficulty": "Medium",
+    "topic": "LINKED_LIST"
+  },
+  "40": {
+    "family": "Merge k Sorted Lists",
+    "slug": "merge-k-sorted-lists",
+    "difficulty": "Hard",
+    "topic": "LINKED_LIST"
+  },
+  "41": {
+    "family": "Reverse Nodes in k-Group",
+    "slug": "reverse-nodes-in-k-group",
+    "difficulty": "Hard",
+    "topic": "LINKED_LIST"
+  },
+  "42": {
+    "family": "Number of Islands",
+    "slug": "number-of-islands",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "43": {
+    "family": "Max Area of Island",
+    "slug": "max-area-of-island",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "44": {
+    "family": "Clone Graph",
+    "slug": "clone-graph",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "45": {
+    "family": "Pacific Atlantic Water Flow",
+    "slug": "pacific-atlantic-water-flow",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "46": {
+    "family": "Surrounded Regions",
+    "slug": "surrounded-regions",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "47": {
+    "family": "Course Schedule",
+    "slug": "course-schedule",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "48": {
+    "family": "Course Schedule II",
+    "slug": "course-schedule-ii",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "49": {
+    "family": "Graph Valid Tree",
+    "slug": "graph-valid-tree",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "50": {
+    "family": "Number of Connected Components",
+    "slug": "number-of-connected-components-in-an-undirected-graph",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "51": {
+    "family": "Redundant Connection",
+    "slug": "redundant-connection",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "52": {
+    "family": "Smallest String With Swaps",
+    "slug": "smallest-string-with-swaps",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "53": {
+    "family": "Satisfiability of Equality Equations",
+    "slug": "satisfiability-of-equality-equations",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "54": {
+    "family": "Accounts Merge",
+    "slug": "accounts-merge",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "55": {
+    "family": "Longest Consecutive Sequence (DSU Variant)",
+    "slug": "longest-consecutive-sequence",
+    "difficulty": "Medium",
+    "topic": "DSU"
+  },
+  "56": {
+    "family": "Binary Search",
+    "slug": "binary-search",
+    "difficulty": "Easy",
+    "topic": "BINARY_SEARCH"
+  },
+  "57": {
+    "family": "Search a 2D Matrix",
+    "slug": "search-a-2d-matrix",
+    "difficulty": "Medium",
+    "topic": "BINARY_SEARCH"
+  },
+  "58": {
+    "family": "Koko Eating Bananas",
+    "slug": "koko-eating-bananas",
+    "difficulty": "Medium",
+    "topic": "BINARY_SEARCH"
+  },
+  "59": {
+    "family": "Find Minimum in Rotated Sorted Array",
+    "slug": "find-minimum-in-rotated-sorted-array",
+    "difficulty": "Medium",
+    "topic": "BINARY_SEARCH"
+  },
+  "60": {
+    "family": "Search in Rotated Sorted Array",
+    "slug": "search-in-rotated-sorted-array",
+    "difficulty": "Medium",
+    "topic": "BINARY_SEARCH"
+  },
+  "61": {
+    "family": "Time Based Key-Value Store",
+    "slug": "time-based-key-value-store",
+    "difficulty": "Medium",
+    "topic": "BINARY_SEARCH"
+  },
+  "62": {
+    "family": "Median of Two Sorted Arrays",
+    "slug": "median-of-two-sorted-arrays",
+    "difficulty": "Hard",
+    "topic": "BINARY_SEARCH"
+  },
+  "63": {
+    "family": "Invert Binary Tree",
+    "slug": "invert-binary-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "64": {
+    "family": "Maximum Depth of Binary Tree",
+    "slug": "maximum-depth-of-binary-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "65": {
+    "family": "Diameter of Binary Tree",
+    "slug": "diameter-of-binary-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "66": {
+    "family": "Balanced Binary Tree",
+    "slug": "balanced-binary-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "67": {
+    "family": "Same Tree",
+    "slug": "same-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "68": {
+    "family": "Subtree of Another Tree",
+    "slug": "subtree-of-another-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "69": {
+    "family": "Lowest Common Ancestor of a BST",
+    "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+    "difficulty": "Easy",
+    "topic": "TREE"
+  },
+  "70": {
+    "family": "Binary Tree Level Order Traversal",
+    "slug": "binary-tree-level-order-traversal",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "71": {
+    "family": "Binary Tree Right Side View",
+    "slug": "binary-tree-right-side-view",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "72": {
+    "family": "Count Good Nodes in Binary Tree",
+    "slug": "count-good-nodes-in-binary-tree",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "73": {
+    "family": "Validate Binary Search Tree",
+    "slug": "validate-binary-search-tree",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "74": {
+    "family": "Kth Smallest Element in a BST",
+    "slug": "kth-smallest-element-in-a-bst",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "75": {
+    "family": "Construct Binary Tree from Preorder and Inorder Traversal",
+    "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+    "difficulty": "Medium",
+    "topic": "TREE"
+  },
+  "76": {
+    "family": "Binary Tree Maximum Path Sum",
+    "slug": "binary-tree-maximum-path-sum",
+    "difficulty": "Hard",
+    "topic": "TREE"
+  },
+  "77": {
+    "family": "Serialize and Deserialize Binary Tree",
+    "slug": "serialize-and-deserialize-binary-tree",
+    "difficulty": "Hard",
+    "topic": "TREE"
+  },
+  "78": {
+    "family": "Kth Largest Element in a Stream",
+    "slug": "kth-largest-element-in-a-stream",
+    "difficulty": "Easy",
+    "topic": "HEAP"
+  },
+  "79": {
+    "family": "Last Stone Weight",
+    "slug": "last-stone-weight",
+    "difficulty": "Easy",
+    "topic": "HEAP"
+  },
+  "80": {
+    "family": "K Closest Points to Origin",
+    "slug": "k-closest-points-to-origin",
+    "difficulty": "Medium",
+    "topic": "HEAP"
+  },
+  "81": {
+    "family": "Kth Largest Element in an Array",
+    "slug": "kth-largest-element-in-an-array",
+    "difficulty": "Medium",
+    "topic": "HEAP"
+  },
+  "82": {
+    "family": "Task Scheduler",
+    "slug": "task-scheduler",
+    "difficulty": "Medium",
+    "topic": "HEAP"
+  },
+  "83": {
+    "family": "Design Twitter",
+    "slug": "design-twitter",
+    "difficulty": "Medium",
+    "topic": "HEAP"
+  },
+  "84": {
+    "family": "Find Median from Data Stream",
+    "slug": "find-median-from-data-stream",
+    "difficulty": "Hard",
+    "topic": "HEAP"
+  },
+  "85": {
+    "family": "Subsets",
+    "slug": "subsets",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "86": {
+    "family": "Combination Sum",
+    "slug": "combination-sum",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "87": {
+    "family": "Permutations",
+    "slug": "permutations",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "88": {
+    "family": "Subsets II",
+    "slug": "subsets-ii",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "89": {
+    "family": "Combination Sum II",
+    "slug": "combination-sum-ii",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "90": {
+    "family": "Word Search",
+    "slug": "word-search",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "91": {
+    "family": "Palindrome Partitioning",
+    "slug": "palindrome-partitioning",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "92": {
+    "family": "Letter Combinations of a Phone Number",
+    "slug": "letter-combinations-of-a-phone-number",
+    "difficulty": "Medium",
+    "topic": "BACKTRACKING"
+  },
+  "93": {
+    "family": "N-Queens",
+    "slug": "n-queens",
+    "difficulty": "Hard",
+    "topic": "BACKTRACKING"
+  },
+  "94": {
+    "family": "Implement Trie (Prefix Tree)",
+    "slug": "implement-trie-prefix-tree",
+    "difficulty": "Medium",
+    "topic": "TRIE"
+  },
+  "95": {
+    "family": "Design Add and Search Words Data Structure",
+    "slug": "design-add-and-search-words-data-structure",
+    "difficulty": "Medium",
+    "topic": "TRIE"
+  },
+  "96": {
+    "family": "Word Search II",
+    "slug": "word-search-ii",
+    "difficulty": "Hard",
+    "topic": "TRIE"
+  },
+  "97": {
+    "family": "Word Ladder",
+    "slug": "word-ladder",
+    "difficulty": "Hard",
+    "topic": "GRAPH"
+  },
+  "98": {
+    "family": "Min Cost to Connect All Points",
+    "slug": "min-cost-to-connect-all-points",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "99": {
+    "family": "Network Delay Time",
+    "slug": "network-delay-time",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "100": {
+    "family": "Swim in Rising Water",
+    "slug": "swim-in-rising-water",
+    "difficulty": "Hard",
+    "topic": "GRAPH"
+  },
+  "101": {
+    "family": "Alien Dictionary",
+    "slug": "alien-dictionary",
+    "difficulty": "Hard",
+    "topic": "DSU"
+  },
+  "102": {
+    "family": "Cheapest Flights Within K Stops",
+    "slug": "cheapest-flights-within-k-stops",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "103": {
+    "family": "Climbing Stairs",
+    "slug": "climbing-stairs",
+    "difficulty": "Easy",
+    "topic": "DP_1D"
+  },
+  "104": {
+    "family": "Min Cost Climbing Stairs",
+    "slug": "min-cost-climbing-stairs",
+    "difficulty": "Easy",
+    "topic": "DP_1D"
+  },
+  "105": {
+    "family": "House Robber",
+    "slug": "house-robber",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "106": {
+    "family": "House Robber II",
+    "slug": "house-robber-ii",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "107": {
+    "family": "Longest Palindromic Substring",
+    "slug": "longest-palindromic-substring",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "108": {
+    "family": "Palindromic Substrings",
+    "slug": "palindromic-substrings",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "109": {
+    "family": "Decode Ways",
+    "slug": "decode-ways",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "110": {
+    "family": "Coin Change",
+    "slug": "coin-change",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "111": {
+    "family": "Maximum Product Subarray",
+    "slug": "maximum-product-subarray",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "112": {
+    "family": "Word Break",
+    "slug": "word-break",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "113": {
+    "family": "Longest Increasing Subsequence",
+    "slug": "longest-increasing-subsequence",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "114": {
+    "family": "Partition Equal Subset Sum",
+    "slug": "partition-equal-subset-sum",
+    "difficulty": "Medium",
+    "topic": "DP_1D"
+  },
+  "115": {
+    "family": "Unique Paths",
+    "slug": "unique-paths",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "116": {
+    "family": "Longest Common Subsequence",
+    "slug": "longest-common-subsequence",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "117": {
+    "family": "Best Time to Buy and Sell Stock with Cooldown",
+    "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "118": {
+    "family": "Coin Change II",
+    "slug": "coin-change-ii",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "119": {
+    "family": "Target Sum",
+    "slug": "target-sum",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "120": {
+    "family": "Interleaving String",
+    "slug": "interleaving-string",
+    "difficulty": "Medium",
+    "topic": "DP_2D"
+  },
+  "121": {
+    "family": "Longest Increasing Path in a Matrix",
+    "slug": "longest-increasing-path-in-a-matrix",
+    "difficulty": "Hard",
+    "topic": "DP_2D"
+  },
+  "122": {
+    "family": "Distinct Subsequences",
+    "slug": "distinct-subsequences",
+    "difficulty": "Hard",
+    "topic": "DP_2D"
+  },
+  "123": {
+    "family": "Edit Distance",
+    "slug": "edit-distance",
+    "difficulty": "Hard",
+    "topic": "DP_2D"
+  },
+  "124": {
+    "family": "Burst Balloons",
+    "slug": "burst-balloons",
+    "difficulty": "Hard",
+    "topic": "DP_2D"
+  },
+  "125": {
+    "family": "Regular Expression Matching",
+    "slug": "regular-expression-matching",
+    "difficulty": "Hard",
+    "topic": "DP_2D"
+  },
+  "126": {
+    "family": "Maximum Subarray",
+    "slug": "maximum-subarray",
+    "difficulty": "Easy",
+    "topic": "GREEDY"
+  },
+  "127": {
+    "family": "Jump Game",
+    "slug": "jump-game",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "128": {
+    "family": "Jump Game II",
+    "slug": "jump-game-ii",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "129": {
+    "family": "Gas Station",
+    "slug": "gas-station",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "130": {
+    "family": "Hand of Straights",
+    "slug": "hand-of-straights",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "131": {
+    "family": "Merge Triplets to Form Target Triplets",
+    "slug": "merge-triplets-to-form-target-triplets",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "132": {
+    "family": "Partition Labels",
+    "slug": "partition-labels",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "133": {
+    "family": "Valid Parenthesis String",
+    "slug": "valid-parenthesis-string",
+    "difficulty": "Medium",
+    "topic": "GREEDY"
+  },
+  "134": {
+    "family": "Insert Interval",
+    "slug": "insert-interval",
+    "difficulty": "Medium",
+    "topic": "INTERVALS"
+  },
+  "135": {
+    "family": "Merge Intervals",
+    "slug": "merge-intervals",
+    "difficulty": "Medium",
+    "topic": "INTERVALS"
+  },
+  "136": {
+    "family": "Non-overlapping Intervals",
+    "slug": "non-overlapping-intervals",
+    "difficulty": "Medium",
+    "topic": "INTERVALS"
+  },
+  "137": {
+    "family": "Meeting Rooms",
+    "slug": "meeting-rooms",
+    "difficulty": "Easy",
+    "topic": "INTERVALS"
+  },
+  "138": {
+    "family": "Meeting Rooms II",
+    "slug": "meeting-rooms-ii",
+    "difficulty": "Medium",
+    "topic": "INTERVALS"
+  },
+  "139": {
+    "family": "Minimum Interval to Include Each Query",
+    "slug": "minimum-interval-to-include-each-query",
+    "difficulty": "Hard",
+    "topic": "INTERVALS"
+  },
+  "140": {
+    "family": "Single Number",
+    "slug": "single-number",
+    "difficulty": "Easy",
+    "topic": "BIT_MANIPULATION"
+  },
+  "141": {
+    "family": "Number of 1 Bits",
+    "slug": "number-of-1-bits",
+    "difficulty": "Easy",
+    "topic": "BIT_MANIPULATION"
+  },
+  "142": {
+    "family": "Counting Bits",
+    "slug": "counting-bits",
+    "difficulty": "Easy",
+    "topic": "BIT_MANIPULATION"
+  },
+  "143": {
+    "family": "Reverse Bits",
+    "slug": "reverse-bits",
+    "difficulty": "Easy",
+    "topic": "BIT_MANIPULATION"
+  },
+  "144": {
+    "family": "Missing Number",
+    "slug": "missing-number",
+    "difficulty": "Easy",
+    "topic": "BIT_MANIPULATION"
+  },
+  "145": {
+    "family": "Sum of Two Integers",
+    "slug": "sum-of-two-integers",
+    "difficulty": "Medium",
+    "topic": "BIT_MANIPULATION"
+  },
+  "146": {
+    "family": "Reverse Integer",
+    "slug": "reverse-integer",
+    "difficulty": "Medium",
+    "topic": "BIT_MANIPULATION"
+  },
+  "147": {
+    "family": "Rotate Image",
+    "slug": "rotate-image",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "148": {
+    "family": "Spiral Matrix",
+    "slug": "spiral-matrix",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "149": {
+    "family": "Set Matrix Zeroes",
+    "slug": "set-matrix-zeroes",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "150": {
+    "family": "Happy Number",
+    "slug": "happy-number",
+    "difficulty": "Easy",
+    "topic": "MATH&GEOMETRY"
+  },
+  "151": {
+    "family": "Plus One",
+    "slug": "plus-one",
+    "difficulty": "Easy",
+    "topic": "MATH&GEOMETRY"
+  },
+  "152": {
+    "family": "Pow(x,n)",
+    "slug": "powx-n",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "153": {
+    "family": "Multiply Strings",
+    "slug": "multiply-strings",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "154": {
+    "family": "Detect Squares",
+    "slug": "detect-squares",
+    "difficulty": "Medium",
+    "topic": "MATH&GEOMETRY"
+  },
+  "155": {
+    "family": "Encode and Decode Strings",
+    "slug": "encode-and-decode-strings",
+    "difficulty": "Medium",
+    "topic": "ARRAY_HASHING"
+  },
+  "156": {
+    "family": "Walls and Gates",
+    "slug": "walls-and-gates",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "157": {
+    "family": "Rotting Oranges",
+    "slug": "rotting-oranges",
+    "difficulty": "Medium",
+    "topic": "GRAPH"
+  },
+  "158": {
+    "family": "Reconstruct Itinerary",
+    "slug": "reconstruct-itinerary",
+    "difficulty": "Hard",
+    "topic": "GRAPH"
+  }
+}
