@@ -69,6 +69,7 @@ const practiceSync = (() => {
     if(document.activeElement!==$("usernameInput"))$("usernameInput").value=p.username||""
     $("refreshButton").hidden=!p.username
     $("unlinkLC").hidden=!p.username
+    if($("submissionForm")) $("submissionForm").hidden=!p.username
     $("queueSync").textContent=p.username?
       p.username+" · "+(p.error?"Check failed. Retrying automatically. ":"")+
       (p.checked?"Last checked "+new Date(p.checked).toLocaleString():"Waiting for LeetCode")+

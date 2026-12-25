@@ -38,7 +38,7 @@ export default {
       }
     }
     const authorized = request.headers.get("Cookie")?.split(/;\s*/).includes(cookie);
-    if(env.PROGRESS && ["/summary","/claim","/pair","/sync","/copies","/leetcode"].includes(url.pathname)){
+    if(env.PROGRESS && ["/summary","/claim","/pair","/sync","/copies","/leetcode","/push","/submission"].includes(url.pathname)){
       const read = ["/copies","/summary"].includes(url.pathname);
       if(request.method !== (read?"GET":"POST"))return new Response(null,{status:405,headers});
       if(!["/summary","/claim"].includes(url.pathname) && (!authorized ||
@@ -82,7 +82,7 @@ const updatePage = `<!doctype html><html lang="en"><meta charset="utf-8">
   for(let i=0;i<60;i++){
     const ready=await new Promise(resolve=>{
       const port=new MessageChannel();
-      port.port1.onmessage=e=>resolve(Number(String(e.data).split("-v").pop())>=14);
+      port.port1.onmessage=e=>resolve(Number(String(e.data).split("-v").pop())>=18);
       sw.controller?.postMessage({type:"queue-version"},[port.port2]);
       setTimeout(()=>resolve(false),500);
     });

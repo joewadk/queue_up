@@ -76,39 +76,58 @@ async function dailyWidget(base,pack){
     t.lineLimit=lines
     t.minimumScaleFactor=0.72
   }
-  // Native stacks and text adapt together when iOS switches appearance.
-  w.setPadding(13,15,13,15)
-  const row=w.addStack()
-  const date=now.toLocaleDateString("en-US",{month:"short",day:"numeric"})
-  label(row,small?date:"Queue Up",Font.semiboldSystemFont(13),accent)
-  row.addSpacer()
-  if(!small) label(row,date,Font.mediumSystemFont(13),muted)
-  w.addSpacer()
-  const [family,variant]=title.split(" · ")
-  label(w,family,Font.boldSystemFont(small?17:21),ink,small?3:2)
-  if(!small && variant && variant!=="Original"){
-    w.addSpacer(3)
-    label(w,variant,Font.regularSystemFont(14),muted)
-  }
-  w.addSpacer()
-  const foot=w.addStack()
-  label(foot,history[id]===day?"Solved ✓":history.accepted && history.accepted[slug]===day?"LeetCode ✓":level,Font.mediumSystemFont(13),muted)
-  foot.addSpacer()
-  if(streak) label(foot,small?streak+"d":streak+"-day streak",Font.semiboldSystemFont(13),accent)
-  else if(!small) label(foot,"Up next",Font.semiboldSystemFont(13),accent)
-  w.addSpacer(8)
-  const punches=w.addStack()
+  const tiers=[[0,"#94A3B8"],[1,"#CD8651"],[4,"#CBD5E1"],[7,"#F5C451"],[14,"#73D5CC"],[30,"#79BFFF"],[60,"#34B982"],[100,"#202124"]]
+  const color=tiers.filter(([n])=>streak>=n).pop()[1]
+  w.setPadding(0,0,0,0)
+  const ticket=w.addStack()
+  const body=ticket.addStack()
+  body.layoutVertically()
+  body.setPadding(12,small?8:14,12,small?8:14)
+  const head=body.addStack()
+  label(head,"Queue Up",Font.semiboldSystemFont(12),accent)
+  head.addSpacer()
+  if(!small)label(head,now.toLocaleDateString("en-US",{month:"short",day:"numeric"}),Font.mediumSystemFont(12),muted)
+  body.addSpacer()
+  label(body,title.split(" · ")[0],Font.boldSystemFont(small?15:19),ink,2)
+  label(body,history[id]===day?"Solved ✓":history.accepted && history.accepted[slug]===day?"LeetCode ✓":level,Font.mediumSystemFont(12),muted)
+  body.addSpacer()
+  const week=body.addStack()
+  const monday=day-(now.getDay()+6)%7
   for(let i=0;i<7;i++){
-    if(i) punches.addSpacer()
-    const punch=punches.addStack()
-    punch.size=new Size(small?11:23,9)
-    punch.cornerRadius=4
-    punch.backgroundColor=active.has(day-6+i)?accent:tone("#d8d5cb","#45535b")
-    if(i===6 && !done){
-      punch.borderWidth=2
-      punch.borderColor=tone("#a44115","#ffad80")
+    if(i)week.addSpacer()
+    const cell=week.addStack()
+    cell.layoutVertically()
+    cell.centerAlignContent()
+    const n=monday+i
+    label(cell,"MTWTFSS"[i],Font.mediumSystemFont(10),muted)
+    const stamp=cell.addStack()
+    const size=small?11:18
+    stamp.size=new Size(size,size)
+    stamp.cornerRadius=size/2
+    if(active.has(n)){
+      stamp.backgroundColor=accent
+      stamp.addSpacer()
+      label(stamp,"✓",Font.boldSystemFont(small?8:12),tone("#ffffff","#101820"))
+      stamp.addSpacer()
+    }else{
+      stamp.borderWidth=n===day?2:1
+      stamp.borderColor=n===day?accent:tone("#888e90","#74818a")
     }
   }
+  const stub=ticket.addStack()
+  stub.layoutVertically()
+  stub.backgroundColor=new Color(color)
+  stub.size=new Size(small?40:78,0)
+  stub.addSpacer()
+  function centered(text,font){
+    const line=stub.addStack()
+    line.addSpacer()
+    label(line,text,font,new Color(streak>=100?"#F5C451":"#101820"))
+    line.addSpacer()
+  }
+  centered(String(streak),Font.boldSystemFont(small?20:36))
+  centered(streak===1?"DAY":"DAYS",Font.semiboldSystemFont(small?9:12))
+  stub.addSpacer()
   Script.setWidget(w)
   if(config.runsInApp) await w.presentMedium()
   Script.complete()

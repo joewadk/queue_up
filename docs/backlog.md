@@ -9,11 +9,11 @@
 
 The current MVP stops at the hand exercise and a link to the corresponding LeetCode problem.
 
-## Personal interview preparation while working at Accenture
+## Early-career interview preparation
 
 Status: proposed backlog; not part of the committed mobile MVP.
 
-Confirmed context: the first user is preparing applications while working at Accenture and has approximately one year of experience. Target roles may include system design rounds or AI-assisted repository-based exercises. Exact companies, seniority expectations, interview formats, and dates remain open. Do not assume these formats occur at every employer.
+This track supports early-career candidates preparing alongside full-time work. Target roles may include system design rounds or AI-assisted repository-based exercises. Exact companies, seniority expectations, interview formats, and dates remain open. Do not assume these formats occur at every employer.
 
 ### Product goal
 
@@ -53,7 +53,7 @@ Acceptance: the user can explain a simple end-to-end design, respond to a change
 - [ ] Hand implementation and multi-file navigation to a computer with the same task, notes, relevant files, and hypotheses ready to resume.
 - [ ] Keep code-execution claims honest: the initial offline Python runner cannot execute arbitrary Go/Java repos, Docker services, or unavailable dependencies. Mark fixtures as read-only, locally runnable, or desktop-required.
 - [ ] Prefer local desktop execution for the first implementation; remote disposable sandboxes are a later cost/operations decision.
-- [ ] Use personal or public practice material. Do not require importing Accenture/client source, credentials, internal documents, or proprietary interview materials.
+- [ ] Use personal or public practice material. Do not require importing employer or client source, credentials, internal documents, or proprietary interview materials.
 
 Acceptance: reproduce a seeded failure, explain the relevant code path, propose a focused patch, inspect an AI-generated mistake, and verify the result. Pausing on the phone and resuming on desktop preserves the investigation. Recorded execution results identify the code revision and environment.
 

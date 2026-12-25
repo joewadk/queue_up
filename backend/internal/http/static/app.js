@@ -222,6 +222,15 @@ function updateStreak(earned = false) {
   const last = done ? day : day - 1;
   let count = 0;
   while (days.has(last - count)) count++;
+  const tiers=[[0,"Unranked"],[1,"Bronze"],[4,"Silver"],[7,"Gold"],[14,"Platinum"],[30,"Diamond"],[60,"Emerald"],[100,"Obsidian"]];
+  let best=0, run=0, prev;
+  for(const d of [...days].sort((a,b)=>a-b)){
+    run=d===prev+1?run+1:1;
+    best=Math.max(best,run);
+    prev=d;
+  }
+  const rank=n=>tiers.filter(([threshold])=>threshold<=n).pop()[1];
+  $("rankInfo").textContent=rank(count)+" · Best "+best+" days ("+rank(best)+"). "+tiers.slice(1).map(([n,name])=>name+" "+n).join(" · ");
   $("streakLabel").textContent = count ? count + "-day streak · " + (done ? "Today complete" : "Practice today to keep it") : "Start a streak";
 
 }
@@ -255,6 +264,7 @@ function displayStory(id) {
   progressKey = keyFor("practice-v1",current.id);
   progress = readProgress(current.id);
   $("storyDate").textContent = current.tests ? (current === daily ? "Today’s interview" : "Interview") + " · " + current.difficulty : "Warm-up";
+  if(current.variant==="Original" && practiceSync.history().accepted?.[current.slug]) $("storyDate").textContent="LeetCode ✓ · "+current.difficulty;
   $("title").textContent = current.family || current.title;
   $("variant").hidden = !current.variant || current.variant === "Original";
   $("variant").textContent = current.variant || "";
@@ -537,6 +547,7 @@ function connectivity() {
   if (stories.length) checkPack();
 }
 function networkChanged() {
+  if (!$("reminders").hidden) loadSettings();
   connectivity();
   if (!$("queue").hidden) {
     $("signinPanel").hidden = !!state.userId || !navigator.onLine;
@@ -630,7 +641,39 @@ const supported = "serviceWorker" in navigator && "PushManager" in window && "No
 const needsInstall = (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1))
   && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches;
 
+const hostedPush = practiceSync.hosted;
+const pushRequest = (action,data={}) => requestJSON("/push",{method:"POST",body:JSON.stringify({action,timezone:deviceZone,...data})});
+let pushKey;
+function keepSchedule(){
+  if(!hostedPush)return;
+  editedSchedule=true;
+  try{
+    storage.set("pendingSchedule",JSON.stringify({...schedule(),second:$("second").value,skip:$("skipSolved").checked}));
+  }catch{}
+}
+$("schedule").addEventListener("change",keepSchedule);
+$("days").addEventListener("click",keepSchedule);
+function restoreSchedule(){
+  if(!hostedPush)return;
+  const saved=storage.get("pendingSchedule");
+  if(!saved)return;
+  const p=JSON.parse(saved);
+  $("when").value=pad(Math.floor(p.minute/60))+":"+pad(p.minute%60);
+  $("second").value=p.second;
+  $("skipSolved").checked=p.skip;
+  dayButtons.forEach(b=>b.setAttribute("aria-pressed",String(!!(p.days & Number(b.value)))));
+  editedSchedule=true;
+}
+$("testPush").onclick=async()=>{
+  try{
+    await pushRequest("test",{endpoint:subscription.endpoint});
+    message("Test accepted by the push service. Check your notifications.");
+  }catch(e){message(e.message,true)}
+};
 function pushUI(enabled) {
+  $("testPush").hidden=!hostedPush || !enabled;
+  $("extraPush").hidden=!hostedPush || needsInstall || !supported;
+
   $("off").hidden = !enabled;
   $("notifyButton").textContent = enabled ? "Save changes" : "Turn on reminders";
   let help = "";
@@ -638,16 +681,17 @@ function pushUI(enabled) {
   else if (needsInstall) help = "In Safari, tap Share, then Add to Home Screen. Open Queue Up from that icon to enable notifications.";
   else if (!supported) help = "This browser can’t receive push here. Try ChatGPT or Calendar.";
   else if (Notification.permission === "denied") help = "Allow notifications for Queue Up in your device settings, then reopen it.";
-  else if (!state.userId) help = "Enter your LeetCode username below to set up push reminders.";
+  else if (!hostedPush && !state.userId) help = "Enter your LeetCode username below to set up push reminders.";
   else if (!configured) help = "Push isn’t available right now. Try ChatGPT or Calendar.";
   else help = enabled ? "Reminders are on for this device." : "Tap a notification to open the day’s interview.";
   $("pushHelp").textContent = help;
-  $("notifyButton").hidden = !state.userId || !configured || !supported || needsInstall || Notification.permission === "denied";
-  if (!$("reminders").hidden) $("signinPanel").hidden = !navigator.onLine || !$("pushPanel").open || !!state.userId || !supported || needsInstall || Notification.permission === "denied";
+  $("notifyButton").hidden = (!hostedPush && !state.userId) || !configured || !supported || needsInstall || Notification.permission === "denied";
+  if (!$("reminders").hidden) $("signinPanel").hidden = hostedPush || !navigator.onLine || !$("pushPanel").open || !!state.userId || !supported || needsInstall || Notification.permission === "denied";
 }
 async function loadSettings() {
   if (busy) return;
-  $("zone").textContent = zone();
+  restoreSchedule();
+  $("zone").textContent = hostedPush ? deviceZone : zone();
   if (!navigator.onLine) {
     configured = false;
     pushUI(false);
@@ -656,16 +700,21 @@ async function loadSettings() {
     return;
   }
   message("");
-  if (!state.userId) { pushUI(false); return; }
+  if (!hostedPush && !state.userId) { pushUI(false); return; }
   busy = true;
   $("schedule").inert = true;
   message("Checking reminder settings…");
   try {
     const registration = supported ? await worker : null;
     subscription = await registration?.pushManager?.getSubscription();
-    const result = await requestJSON("/v1/push/settings", {
+    const result = hostedPush ? await pushRequest("settings",{endpoint:subscription?.endpoint}) : await requestJSON("/v1/push/settings", {
       method:"POST", body:JSON.stringify({user_id:state.userId,endpoint:subscription?.endpoint || ""})
     });
+    pushKey=result.vapid_public_key;
+    if(hostedPush && !editedSchedule){
+      $("skipSolved").checked=result.skip;
+      $("second").value=result.second==null?"":pad(Math.floor(result.second/60))+":"+pad(result.second%60);
+    }
     storage.set("zone:"+state.userId,result.timezone);
     $("zone").textContent = result.timezone;
     if (!editedSchedule) {
@@ -691,7 +740,8 @@ async function changePush(enable) {
   $("notifyButton").disabled = $("off").disabled = true;
   try {
     if (!enable) {
-      await requestJSON("/v1/push/subscriptions",{method:"DELETE",body:JSON.stringify({endpoint:subscription.endpoint})});
+      if(hostedPush) await pushRequest("remove",{endpoint:subscription.endpoint});
+      else await requestJSON("/v1/push/subscriptions",{method:"DELETE",body:JSON.stringify({endpoint:subscription.endpoint})});
       await subscription.unsubscribe().catch(() => {});
       subscription = null;
       pushUI(false);
@@ -705,10 +755,14 @@ async function changePush(enable) {
     const registration = await worker;
     if (!registration) throw Error("Reload Queue Up and try again.");
     if (!subscription) {
-      const keys = await requestJSON("/v1/push/vapid-public-key");
+      const keys = hostedPush ? {vapid_public_key:pushKey} : await requestJSON("/v1/push/vapid-public-key");
       subscription = await registration.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(keys.vapid_public_key)});
     }
-    await requestJSON("/v1/push/subscriptions",{method:"POST",body:JSON.stringify({user_id:state.userId,subscription,...timing})});
+    if(hostedPush){
+      const second=$("second").valueAsNumber/60000;
+      await pushRequest("save",{subscription,...timing,second:Number.isFinite(second)?second:null,skip:$("skipSolved").checked});
+    }else await requestJSON("/v1/push/subscriptions",{method:"POST",body:JSON.stringify({user_id:state.userId,subscription,...timing})});
+    if(hostedPush)localStorage.removeItem("pendingSchedule");
     editedSchedule = false;
     pushUI(true);
     message("Saved for " + $("when").value + " on the selected days.");
@@ -764,6 +818,33 @@ function route() {
   if (tab==="reminders") { updateRequest(); loadSettings(); }
   window.scrollTo(0,0);
 }
+if($("submissionForm")) $("submissionForm").onsubmit=async event=>{
+  event.preventDefault();
+  const input=$("submissionLink"), button=event.currentTarget.querySelector("button");
+  const result=$("submissionResult");
+  if(!navigator.onLine){result.textContent="Reconnect to verify this link.";return;}
+  button.disabled=true;
+  result.textContent="Checking LeetCode…";
+  try{
+    const response=await fetch("/submission",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({link:input.value.trim()})});
+    if(response.status===401)throw Error("Unlock Queue Up again to verify submissions.");
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error||"Couldn’t verify the submission.");
+    storage.set("lc-cache",JSON.stringify(data.profile));
+    practiceSync.render(data.profile);
+    updateStreak();
+    const assigned=sessions[Date.parse(today())/86400000 % sessions.length];
+    const item=data.problem;
+    const match=assigned?.slug===item.slug;
+    if(current?.slug===item.slug && current.variant==="Original") $("storyDate").textContent="LeetCode ✓ · "+current.difficulty;
+    result.textContent=item.title+" · Accepted "+new Date(item.ts).toLocaleDateString()+". "+
+      (!assigned?"Open Practice to load today’s assignment.":match?
+        (assigned.variant==="Original"?"Matches today’s assignment.":"Matches today’s base problem. The custom variant is separate."):
+        "Different from today’s assignment, "+assigned.title+".");
+    input.value="";
+  }catch(e){result.textContent=e.message;}
+  finally{button.disabled=false;}
+};
 function refresh() { if(practiceSync.hosted) return practiceSync.render(); loadQueue().catch(error=>setStatus(error.message,true)); }
 $("unlinkLC").onclick = () => practiceSync.link("");
 $("refreshButton").onclick = () => practiceSync.hosted ? practiceSync.link(practiceSync.history().username) : refresh();
@@ -796,6 +877,7 @@ document.addEventListener("visibilitychange", () => {
     connectivity();
     if (current) updateStreak();
     if (!$("queue").hidden) refresh();
+    if (!$("reminders").hidden) loadSettings();
   }
   if (!document.hidden && current && dateKey!==today() && !location.search.includes("story=") && !$("sheet").open &&
       !current.tests && (!progress.picks.some(p => p.length) || progress.done.every(Boolean)) && !$("notes").value) displayStory();

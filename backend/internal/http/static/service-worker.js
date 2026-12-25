@@ -1,4 +1,4 @@
-const CACHE_NAME = "queue-up-pwa-v14";
+const CACHE_NAME = "queue-up-pwa-v18";
 const APP_SHELL = [
   "/app/",
   "/app/stories.json",
@@ -19,7 +19,12 @@ const APP_SHELL = [
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME)
     .then(cache => cache.addAll(APP_SHELL.map(path => new Request(path, {cache:"reload"}))))
-    .then(() => self.skipWaiting()));
+    .then(async () => {
+      const cache=await caches.open(CACHE_NAME);
+      const html=await cache.match("/app/");
+      if(!html || !(await html.text()).includes('id="submissionForm"')) throw Error("Incomplete Queue update");
+      return self.skipWaiting();
+    }));
 });
 
 self.addEventListener("activate", (event) => {

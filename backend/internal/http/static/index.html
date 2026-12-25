@@ -33,7 +33,7 @@
             <span id="syncState" role="status"></span>
             <a id="syncLogin" href="/unlock" hidden>Unlock sync</a>
             <a id="syncCopies" href="/copies" hidden>View conflicting drafts</a>
-            <small id="streakNote"></small>
+            <p id="rankInfo"></p><small id="streakNote"></small>
           </details>
           <h1 id="title" tabindex="-1"></h1>
           <strong id="variant" hidden></strong>
@@ -160,9 +160,14 @@
             <small id="copyStatus" role="status"></small>
             <small>Manage this task in ChatGPT. Changes here won’t update it.</small>
           </details>
-          <details class="group" id="pushPanel">
+          <details class="group" id="pushPanel" open>
             <summary>Queue Up push notifications</summary>
             <p id="pushHelp"></p>
+            <div id="extraPush" hidden>
+              <div class="row"><label for="second">Second time (optional)</label><input id="second" type="time"></div>
+              <label><input id="skipSolved" type="checkbox" checked> Skip days already completed</label>
+            </div>
+            <button id="testPush" type="button" class="plain" hidden>Send test notification</button>
             <button id="notifyButton" type="submit">Turn on reminders</button>
             <button id="off" class="plain" type="button" hidden>Turn off on this device</button>
           </details>
@@ -181,7 +186,13 @@
         </div>
         <small id="queueSync" role="status"></small>
           <button id="unlinkLC" class="plain" hidden>Disconnect LeetCode</button>
-        <section id="queuePanel" class="hidden group" aria-live="polite">
+        <form id="submissionForm" class="group" hidden>
+            <label for="submissionLink">LeetCode submission link</label>
+            <input id="submissionLink" type="url" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Paste your accepted submission URL" required>
+            <button type="submit">Verify submission</button>
+            <p id="submissionResult" role="status"></p>
+          </form>
+          <section id="queuePanel" class="hidden group" aria-live="polite">
           <p id="queueDate"></p>
           <h2 id="queueSummary"></h2>
           <ol id="queueList"></ol>

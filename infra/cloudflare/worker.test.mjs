@@ -52,6 +52,8 @@ test("widget selects the app's daily interview offline", async () => {
     addText(){return {}}
     addStack(){return this}
     addSpacer(){}
+    layoutVertically(){}
+    centerAlignContent(){}
   }
   for (let i=0;i<pack.length;i++){
     const day=21000+i;

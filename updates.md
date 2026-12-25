@@ -45,7 +45,7 @@ go run update_version.go
 - hotfixed startup agent to not show cmd to the user
 - added nginx to the backend/postgres endpoints
 - deployed on aws ec2
-- added duckdns to not expose my ec2 ip
+- added dynamic DNS for the hosted backend
 - added certbot ssl certification
 - no longer need to run docker run, exe is self sufficient now!
 
